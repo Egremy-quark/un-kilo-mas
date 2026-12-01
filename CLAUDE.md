@@ -10,7 +10,7 @@ La app con login es otro repo: `~/Desktop/unKiloMasAPP` (Next.js). Comparten el 
 
 - Producción: https://un-kilo-mas.vercel.app (proyecto Vercel `un-kilo-mas`, scope `egremyquarks-projects`)
 - GitHub: `Egremy-quark/un-kilo-mas`. **GitHub no publica solo**; se publica con `npx vercel --prod --yes --scope egremyquarks-projects`.
-- Supabase: proyecto `irclzeegviwleaxpjeay`.
+- Supabase: proyecto `irclzeegviwleaxpjeay`. **Es la base de PRUEBAS** aunque en Supabase se llame «Egremy-quark's Project» (se decidió no renombrarlo). Todavía no existe la base de producción.
 
 ## Stack
 
