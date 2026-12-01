@@ -27,6 +27,7 @@ supabase/.branches/
 test-results/
 playwright-report/
 blob-report/
+capturas/
 
 # macOS-specific files
 .DS_Store
