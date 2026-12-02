@@ -22,13 +22,18 @@ const certificado = datoListo(sitio.yohan.certificado);
         loading="lazy"
       />
       <div class="yohan-marco-texto solo-movil">
-        <p class="yohan-nombre">
-          Yohan · <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
-        </p>
         {
-          tiktok && (
-            <p class="yohan-red">
-              <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
+          tiktok ? (
+            <>
+              <p class="yohan-nombre">Yohan</p>
+              <p class="yohan-red">
+                <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
+                <a href={instagram} rel="noopener noreferrer">Instagram @{sitio.yohan.instagram}</a>
+              </p>
+            </>
+          ) : (
+            <p class="yohan-nombre">
+              Yohan · <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
             </p>
           )
         }
@@ -53,14 +58,14 @@ const certificado = datoListo(sitio.yohan.certificado);
       </p>
       <div class="yohan-enlaces">
         <a href="/coaching#historia">Leer su historia</a>
-        <a class="solo-escritorio" href={instagram} rel="noopener noreferrer">
-          {tiktok ? `Instagram @${sitio.yohan.instagram}` : `@${sitio.yohan.instagram}`}
-        </a>
         {
           tiktok && (
             <a class="solo-escritorio" href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
           )
         }
+        <a class="solo-escritorio" href={instagram} rel="noopener noreferrer">
+          {tiktok ? `Instagram @${sitio.yohan.instagram}` : `@${sitio.yohan.instagram}`}
+        </a>
       </div>
     </div>
   </div>

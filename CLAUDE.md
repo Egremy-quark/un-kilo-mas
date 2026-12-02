@@ -40,8 +40,9 @@ Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publi
 - **Nada de relleno a la vista.** Lo pendiente se oculta con `datoListo()` de `src/lib/pendiente.ts` (el dato o el renglón entero). `src/lib/relleno.test.ts` compila el sitio y falla si el HTML trae `[POR DEFINIR]`, `[CONTENIDO POR YOHAN]` o `[Duración`, o si dice «certificado» con el certificado pendiente.
 - **Planes y precios** (`Planes.astro`, antes de «Entrena con Yohan»): prueba gratis 30 días, Ruta +1 $200 MXN al mes, Ruta +1 completa $1,400 MXN, Coaching $2,000 MXN al mes. Los precios viven en `sitio.planes` y son copia de `unKiloMasAPP/src/config/plataforma.ts`: si cambian allá, cambiarlos aquí.
 - **Capturas de la app** (`AppMuestra.astro`, dentro de la Rutina gratis): recortes en `src/assets/app/` sacados de `unKiloMasAPP/capturas/recorrido/`, sin nombre ni correo.
-- **TikTok**: `sitio.yohan.tiktok` (hoy `[POR DEFINIR]`). Al ponerle el usuario aparece solo en Hero, Quién es Yohan y pie.
-- «El camino» se fusionó en «Un camino, tres pasos». `Camino.astro` quedó sin uso y falta borrarlo.
+- **TikTok**: `sitio.yohan.tiktok = 'yohantrainer'` (https://www.tiktok.com/@yohantrainer). Sale antes que Instagram en Hero, Quién es Yohan y pie.
+- «El camino» se fusionó en «Un camino, tres pasos»; `Camino.astro` se borró.
+- El sello de `/coaching` usa la foto aprobada de Yohan (la del Hero); ya no hay círculo «Foto de Yohan». `relleno.test.ts` también lo revisa.
 
 Tarea L2 hecha (cuestionario antes de crear la cuenta), **sin publicar**:
 
@@ -56,7 +57,7 @@ El formulario **todavía no envía**: con el registro apagado, los pasos funcion
 2. el aviso de privacidad no tiene `[POR DEFINIR]` (hoy está todo pendiente),
 3. `urlPlataforma` es una URL `https://` (hoy `[POR DEFINIR]`; la app vive en https://un-kilo-mas-app.vercel.app).
 
-También pendientes: dominio, Instagram de la marca, TikTok de Yohan, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching, foto de Yohan en `/coaching` (hoy sale un círculo «Foto de Yohan»). Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados.
+También pendientes: dominio, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados.
 
 `supabase/migrations/20261114180000_app_trackeo.sql` es el trackeo viejo, ya reemplazado por el esquema de la plataforma. No aplicarlo.
 

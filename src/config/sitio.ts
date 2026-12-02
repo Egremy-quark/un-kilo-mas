@@ -27,13 +27,11 @@ export interface Sitio {
   urlPlataforma: string;
   instagramMarca: string;
   yohan: {
-    instagram: string;
-    /** Usuario de TikTok, sin @. Mientras sea [POR DEFINIR], no se muestra. */
+    /** Usuario de TikTok, sin @. Se muestra antes que Instagram. Si vale [POR DEFINIR], no se muestra. */
     tiktok: string;
+    instagram: string;
     /** Quién lo certifica. Mientras sea [POR DEFINIR], el sitio no dice «certificado». */
     certificado: string;
-    /** Ruta pública cuando exista la foto. Si queda null, se usa src/assets/yohan.jpg en cuanto el archivo esté. */
-    foto: string | null;
     historia: {
       titulo: string;
       parrafos: string[];
@@ -100,10 +98,9 @@ export const sitio: Sitio = {
   urlPlataforma: '[POR DEFINIR]',
   instagramMarca: '[POR DEFINIR]',
   yohan: {
+    tiktok: 'yohantrainer',
     instagram: 'yohantrainer',
-    tiktok: '[POR DEFINIR]',
     certificado: '[POR DEFINIR]',
-    foto: null,
     historia: {
       titulo: '¿Quién soy yo para enseñarte a entrenar?',
       aprobadaPorYohan: true,

@@ -8,6 +8,7 @@ import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
 const instagram = urlInstagram(sitio.yohan.instagram);
 const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
 const certificado = datoListo(sitio.yohan.certificado);
+const mismoUsuario = tiktok === sitio.yohan.instagram.replace(/^@/, '');
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -34,12 +35,19 @@ const certificado = datoListo(sitio.yohan.certificado);
       <p>
         <b>{certificado ? 'Con Yohan, entrenador certificado' : 'Con Yohan, entrenador'}</b>
         <span>
-          Carrera de nutrición · <a href={instagram} rel="noopener noreferrer">{tiktok ? 'Instagram' : `@${sitio.yohan.instagram}`}</a>{
-            tiktok && (
+          Carrera de nutrición ·{' '}
+          {
+            tiktok ? (
               <>
-                {' · '}
-                <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok</a>
+                {mismoUsuario && `@${tiktok} en `}
+                <a href={urlTikTok(tiktok)} rel="noopener noreferrer">{mismoUsuario ? 'TikTok' : `TikTok @${tiktok}`}</a>
+                {mismoUsuario ? ' e ' : ' · '}
+                <a href={instagram} rel="noopener noreferrer">
+                  {mismoUsuario ? 'Instagram' : `Instagram @${sitio.yohan.instagram}`}
+                </a>
               </>
+            ) : (
+              <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
             )
           }
         </span>

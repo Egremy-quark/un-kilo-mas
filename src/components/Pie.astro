@@ -23,14 +23,14 @@ const hrefEntrar = `${sitio.urlPlataforma.replace(/\/$/, '')}/entrar`;
       }
       <a href="/coaching">Coaching</a>
       <a href="/privacidad">Aviso de privacidad</a>
-      <a href={instagram} rel="noopener noreferrer">
-        {tiktok ? `Instagram @${sitio.yohan.instagram}` : `@${sitio.yohan.instagram}`}
-      </a>
       {
         tiktok && (
           <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
         )
       }
+      <a href={instagram} rel="noopener noreferrer">
+        {tiktok ? `Instagram @${sitio.yohan.instagram}` : `@${sitio.yohan.instagram}`}
+      </a>
     </nav>
     <p class="pie-nota">
       Las calculadoras dan estimaciones. No sustituyen la valoración de un profesional de la salud.

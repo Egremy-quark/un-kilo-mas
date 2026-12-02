@@ -7,7 +7,7 @@ import { formatearPrecio } from './formato';
 import { datoListo, esPendiente } from './pendiente';
 
 /** Textos de relleno que nunca deben llegar al HTML publicado. */
-const RELLENO = ['[POR DEFINIR]', '[CONTENIDO POR YOHAN]', '[Duración'] as const;
+const RELLENO = ['[POR DEFINIR]', '[CONTENIDO POR YOHAN]', '[Duración', 'Foto de Yohan'] as const;
 
 function archivosHtml(carpeta: string): string[] {
   return readdirSync(carpeta, { withFileTypes: true }).flatMap((entrada) => {
@@ -50,8 +50,16 @@ describe('HTML del build', () => {
     if (salida) rmSync(salida, { recursive: true, force: true });
   });
 
-  it('genera las tres páginas', () => {
-    expect(paginas.length).toBeGreaterThanOrEqual(3);
+  it('revisa la portada, /coaching y /privacidad', () => {
+    const rutas = paginas.map((pagina) => relative(salida, pagina).split('\\').join('/'));
+    expect(rutas).toEqual(expect.arrayContaining(['index.html', 'coaching/index.html', 'privacidad/index.html']));
+  });
+
+  it('/coaching muestra la foto de Yohan, no un círculo de relleno', () => {
+    const html = readFileSync(join(salida, 'coaching', 'index.html'), 'utf8');
+    expect(html).not.toContain('Foto de Yohan');
+    expect(html).not.toContain('foto-leyenda');
+    expect(html).toMatch(/<span class="foto">\s*<img[^>]+yohan-hoy[^>]+\.webp/);
   });
 
   it('no contiene textos de relleno', () => {
