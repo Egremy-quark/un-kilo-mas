@@ -1,15 +1,13 @@
 ---
 import { sitio } from '../config/sitio';
-import { formatearPrecio } from '../lib/formato';
 import { datoListo } from '../lib/pendiente';
 
 const incluye = ['Programas', 'Mesociclos', 'Nutrición', 'Corrección de técnica'] as const;
 const cupo = datoListo(sitio.coaching.cupo);
-const precio = formatearPrecio(sitio.planes.coaching.precio);
 ---
 
 <section class="banda banda-tinta coaching-bloque" id="coaching" aria-labelledby="coaching-titulo">
-  <div class="columna coaching-interior">
+  <div class:list={['columna', 'coaching-interior', { 'coaching-sin-datos': !cupo }]}>
     <div class="coaching-texto">
       <p class="kicker kicker-claro">El coaching personal</p>
       <h2 id="coaching-titulo">Entrena con <em>Yohan</em></h2>
@@ -27,21 +25,16 @@ const precio = formatearPrecio(sitio.planes.coaching.precio);
         }
       </ul>
     </div>
-    <div class:list={['coaching-datos', { 'coaching-datos-uno': !cupo }]}>
-      {
-        cupo && (
+    {
+      cupo && (
+        <div class="coaching-datos coaching-datos-uno">
           <div class="coaching-dato">
             <p>Cupo</p>
             <p class="coaching-cifra">{cupo}</p>
           </div>
-        )
-      }
-      <div class="coaching-dato">
-        <p>Precio</p>
-        <p class="coaching-cifra">{precio}</p>
-        <p>al mes</p>
-      </div>
-    </div>
+        </div>
+      )
+    }
     <a class="boton boton-ancho coaching-cta" href="/coaching">Quiero entrar al coaching</a>
   </div>
 </section>

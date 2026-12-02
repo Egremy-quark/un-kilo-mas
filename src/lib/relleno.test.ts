@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -60,6 +60,65 @@ describe('HTML del build', () => {
     expect(html).not.toContain('Foto de Yohan');
     expect(html).not.toContain('foto-leyenda');
     expect(html).toMatch(/<span class="foto">\s*<img[^>]+yohan-hoy[^>]+\.webp/);
+  });
+
+  it('toda <img> tiene src y su archivo existe en el build', () => {
+    const problemas: string[] = [];
+    for (const pagina of paginas) {
+      const html = readFileSync(pagina, 'utf8');
+      for (const etiqueta of html.match(/<img\b[^>]*>/g) ?? []) {
+        const src = /\ssrc="([^"]*)"/.exec(etiqueta)?.[1] ?? '';
+        if (!src.trim()) {
+          problemas.push(`${relative(salida, pagina)}: <img> sin src`);
+          continue;
+        }
+        if (!src.startsWith('/')) continue;
+        const archivo = join(salida, decodeURIComponent(src.split('?')[0] ?? ''));
+        if (!existsSync(archivo) || statSync(archivo).size === 0) {
+          problemas.push(`${relative(salida, pagina)}: falta ${src}`);
+        }
+      }
+    }
+    expect(problemas).toEqual([]);
+  });
+
+  it('ningún marco de foto queda vacío', () => {
+    // Cada marco debe abrir directamente con su <img src="…">.
+    const MARCOS = ['app-marco', 'yohan-marco', 'hero-sello', 'testimonio-foto', 'foto'];
+    const vacios: string[] = [];
+    let marcosVistos = 0;
+    for (const pagina of paginas) {
+      const html = readFileSync(pagina, 'utf8');
+      for (const marco of MARCOS) {
+        const abre = new RegExp(`<[a-z]+\\b[^>]*\\sclass="(?:[^"]*\\s)?${marco}(?:\\s[^"]*)?"[^>]*>`, 'g');
+        for (const hallazgo of html.matchAll(abre)) {
+          marcosVistos += 1;
+          const sigue = html.slice((hallazgo.index ?? 0) + hallazgo[0].length);
+          if (!/^\s*(?:<!--[\s\S]*?-->\s*)*<img\b[^>]*\ssrc="[^"]+"/.test(sigue)) {
+            vacios.push(`${relative(salida, pagina)}: .${marco}`);
+          }
+        }
+      }
+    }
+    expect(vacios).toEqual([]);
+    // Hero, Quién es Yohan, tres pantallas de la app, sello de /coaching y testimonios.
+    expect(marcosVistos).toBeGreaterThanOrEqual(8);
+  });
+
+  it('las tres pantallas de la app salen antes del cuestionario', () => {
+    const html = readFileSync(join(salida, 'index.html'), 'utf8');
+    expect(html.match(/class="app-marco"/g)).toHaveLength(3);
+    expect(html.indexOf('class="app-muestra"')).toBeGreaterThan(-1);
+    expect(html.indexOf('class="app-muestra"')).toBeLessThan(html.indexOf('id="form-correo"'));
+  });
+
+  it('sin WhatsApp del coaching, /coaching no muestra el formulario previo', async () => {
+    const { sitio } = await import('../config/sitio');
+    if (/^\d{8,15}$/.test(sitio.coaching.whatsapp)) return;
+    const html = readFileSync(join(salida, 'coaching', 'index.html'), 'utf8');
+    expect(html).not.toContain('id="filtro"');
+    expect(html).not.toContain('aparece el botón para escribirle');
+    expect(html).toContain('Empieza con la prueba gratis');
   });
 
   it('no contiene textos de relleno', () => {

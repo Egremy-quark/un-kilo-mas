@@ -472,7 +472,7 @@
 }
 
 .app-muestra {
-  margin-top: 40px;
+  margin-top: 8px;
 }
 
 .app-muestra-titulo {
@@ -850,7 +850,7 @@
   }
 
   .app-muestra {
-    margin-top: 56px;
+    margin-top: 24px;
   }
 
   .app-muestra-titulo {
@@ -859,14 +859,14 @@
 
   .app-pantallas {
     justify-content: flex-start;
-    gap: 32px;
+    gap: 24px;
     margin: 0;
     padding: 0;
     overflow: visible;
   }
 
   .app-pantalla {
-    flex: 0 1 250px;
+    flex: 0 1 230px;
   }
 
   .planes {
@@ -2068,6 +2068,10 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
     align-items: center;
     gap: 24px 48px;
+  }
+
+  .coaching-sin-datos {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .coaching-texto {

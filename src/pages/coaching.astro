@@ -8,7 +8,7 @@ import { FASES_PROGRAMA } from '../datos/programa';
 import { sitio } from '../config/sitio';
 import { formatearPrecio } from '../lib/formato';
 import { datoListo } from '../lib/pendiente';
-import { urlInstagram } from '../lib/marca';
+import { urlInstagram, urlTikTok } from '../lib/marca';
 import yohanAntes from '../assets/testimonios/yohan-antes.jpg';
 import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
 
@@ -22,6 +22,7 @@ const incluye = [
 const cupo = datoListo(sitio.coaching.cupo);
 const precio = formatearPrecio(sitio.planes.coaching.precio);
 const instagram = urlInstagram(sitio.yohan.instagram);
+const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
 const whatsappListo = /^\d{8,15}$/.test(sitio.coaching.whatsapp);
 const historia = sitio.yohan.historia;
 ---
@@ -144,38 +145,57 @@ const historia = sitio.yohan.historia;
       </div>
     </section>
 
-    <section class="bloque filtro" aria-labelledby="filtro-titulo">
-      <h2 id="filtro-titulo">Antes de escribir</h2>
-      <p class="bajada">Responde esto y te llevamos a WhatsApp.</p>
-      <form id="filtro" novalidate data-whatsapp={whatsappListo ? sitio.coaching.whatsapp : ''}>
-        {
-          sitio.coaching.preguntasFiltro.map((pregunta) =>
-            pregunta.tipo === 'opciones' && pregunta.opciones ? (
-              <fieldset data-etiqueta={pregunta.etiqueta}>
-                <legend>{pregunta.etiqueta}</legend>
-                <div class="opciones">
-                  {pregunta.opciones.map((opcion) => (
-                    <label class="opcion">
-                      <input type="radio" name={pregunta.id} value={opcion} />
-                      <span>{opcion}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ) : (
-              <div class="campo" data-etiqueta={pregunta.etiqueta}>
-                <label for={`filtro-${pregunta.id}`}>{pregunta.etiqueta}</label>
-                <input id={`filtro-${pregunta.id}`} name={pregunta.id} type="text" autocomplete="off" />
-              </div>
-            ),
-          )
-        }
-        <p class="ayuda" id="filtro-ayuda">Cuando termines, aparece el botón para escribirle.</p>
-        <p id="filtro-accion" hidden></p>
-      </form>
-    </section>
+    {
+      whatsappListo ? (
+        <section class="bloque filtro" aria-labelledby="filtro-titulo">
+          <h2 id="filtro-titulo">Antes de escribir</h2>
+          <p class="bajada">Responde esto y te llevamos a WhatsApp.</p>
+          <form id="filtro" novalidate data-whatsapp={whatsappListo ? sitio.coaching.whatsapp : ''}>
+            {
+              sitio.coaching.preguntasFiltro.map((pregunta) =>
+                pregunta.tipo === 'opciones' && pregunta.opciones ? (
+                  <fieldset data-etiqueta={pregunta.etiqueta}>
+                    <legend>{pregunta.etiqueta}</legend>
+                    <div class="opciones">
+                      {pregunta.opciones.map((opcion) => (
+                        <label class="opcion">
+                          <input type="radio" name={pregunta.id} value={opcion} />
+                          <span>{opcion}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : (
+                  <div class="campo" data-etiqueta={pregunta.etiqueta}>
+                    <label for={`filtro-${pregunta.id}`}>{pregunta.etiqueta}</label>
+                    <input id={`filtro-${pregunta.id}`} name={pregunta.id} type="text" autocomplete="off" />
+                  </div>
+                ),
+              )
+            }
+            <p class="ayuda" id="filtro-ayuda">Cuando termines, aparece el botón para escribirle.</p>
+            <p id="filtro-accion" hidden></p>
+          </form>
+        </section>
+      ) : (
+        <section class="bloque" aria-labelledby="empieza-titulo">
+          <h2 id="empieza-titulo">Empieza hoy</h2>
+          <p class="bajada">
+            El contacto del coaching todavía no está abierto. Mientras tanto, tu primer mes en la app es gratis.
+          </p>
+          <p class="empieza-accion">
+            <a class="boton" href="/#rutina">Empieza con la prueba gratis</a>
+          </p>
+        </section>
+      )
+    }
 
-    <p class="bloque">
+    <p class="bloque redes-yohan">
+      {
+        tiktok && (
+          <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok de Yohan: @{tiktok}</a>
+        )
+      }
       <a href={instagram} rel="noopener noreferrer">Instagram de Yohan: @{sitio.yohan.instagram}</a>
     </p>
   </div>

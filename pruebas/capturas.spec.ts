@@ -20,6 +20,41 @@ async function listo(page: import('@playwright/test').Page): Promise<void> {
   );
 }
 
+/**
+ * Las fotos van con carga diferida y, en escritorio, las secciones entran al asomarse.
+ * Antes de una captura de página completa se recorre la página, como haría una persona,
+ * y se comprueba que ninguna imagen quedó sin cargar.
+ */
+async function cargarTodo(page: import('@playwright/test').Page): Promise<void> {
+  await page.evaluate(async () => {
+    const pausa = (ms: number) => new Promise((resolver) => window.setTimeout(resolver, ms));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += Math.round(window.innerHeight * 0.6)) {
+      window.scrollTo(0, y);
+      await pausa(60);
+    }
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    await Promise.all(
+      Array.from(document.images).map((imagen) => {
+        imagen.loading = 'eager';
+        return imagen.complete
+          ? null
+          : new Promise((resolver) => {
+              imagen.addEventListener('load', resolver, { once: true });
+              imagen.addEventListener('error', resolver, { once: true });
+            });
+      }),
+    );
+    window.scrollTo(0, 0);
+    await pausa(450);
+  });
+  const rotas = await page.evaluate(() =>
+    Array.from(document.images)
+      .filter((imagen) => !imagen.getAttribute('src') || imagen.naturalWidth === 0)
+      .map((imagen) => imagen.getAttribute('src') ?? '(sin src)'),
+  );
+  expect(rotas, 'imágenes sin cargar').toEqual([]);
+}
+
 test.beforeAll(async () => {
   await mkdir('capturas', { recursive: true });
 });
@@ -36,6 +71,17 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
     await expect(page.getByText('[Se activa cuando esté el aviso de privacidad]')).toBeHidden();
     await expect(page.locator('main')).not.toContainText(/\[POR DEFINIR\]|\[CONTENIDO POR YOHAN\]|\[Duración/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await cargarTodo(page);
+    // «Así se ve la app» va antes del cuestionario y sus tres pantallas se ven.
+    await expect(page.locator('.app-marco img')).toHaveCount(3);
+    expect(
+      await page.evaluate(() => {
+        const app = document.querySelector('.app-muestra');
+        const form = document.getElementById('form-correo');
+        return Boolean(app && form && app.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }),
+    ).toBe(true);
+    await expect(page.locator('#coaching')).not.toContainText('MXN');
     await page.screenshot({ path: `capturas/inicio-${vista.nombre}.png`, fullPage: true });
   }
 
@@ -100,24 +146,20 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
     await page.goto('/coaching');
     await listo(page);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Yohan');
+    // Sin WhatsApp del coaching no hay formulario que no lleve a nada: va la prueba gratis.
+    await expect(page.locator('#filtro')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Empieza con la prueba gratis' })).toHaveAttribute('href', '/#rutina');
+    await expect(page.getByRole('link', { name: /TikTok de Yohan/ })).toBeVisible();
+    await cargarTodo(page);
     await page.screenshot({ path: `capturas/coaching-${vista.nombre}.png`, fullPage: true });
   }
-
-  await page.setViewportSize({ width: 375, height: 812 });
-  const filtro = page.locator('#filtro');
-  await filtro.getByRole('radio', { name: '3', exact: true }).check();
-  await filtro.getByRole('radio', { name: 'Llevo unos meses' }).check();
-  await page.locator('#filtro-objetivo').fill('Entrenar con un plan claro');
-  await page.locator('#filtro-lesiones').fill('Ninguna');
-  await page.locator('#filtro-ciudad').fill('Guadalajara');
-  await expect(page.getByRole('button', { name: 'Muy pronto' })).toBeDisabled();
-  await page.screenshot({ path: 'capturas/coaching-filtro-375.png', fullPage: true });
 
   for (const vista of ANCHOS) {
     await page.setViewportSize({ width: vista.width, height: vista.height });
     await page.goto('/privacidad');
     await listo(page);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('privacidad');
+    await cargarTodo(page);
     await page.screenshot({ path: `capturas/privacidad-${vista.nombre}.png`, fullPage: true });
   }
 });
