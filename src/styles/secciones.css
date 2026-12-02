@@ -269,6 +269,179 @@
   color: var(--tinta);
 }
 
+.form-rutina input[type='tel'] {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--tinta);
+}
+
+/* Cuestionario por pasos: una pregunta por pantalla dentro de la misma tarjeta. */
+.pasos-avance {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pasos-barra {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #3a3d36;
+  overflow: hidden;
+}
+
+.pasos-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--lima-clara);
+  transition: width 200ms ease-out;
+}
+
+.pasos-texto {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #cfc9bb;
+  white-space: nowrap;
+}
+
+.form-rutina .paso {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  min-width: 0;
+}
+
+.form-rutina .paso[hidden] {
+  display: none;
+}
+
+.form-rutina .paso legend {
+  padding: 0;
+  margin-bottom: 14px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.paso-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paso-opcion {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 18px;
+  border: 2px solid #3a3d36;
+  border-radius: 14px;
+  background: #2a2d27;
+  color: var(--hueso);
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.paso-opcion:active {
+  transform: scale(0.98);
+}
+
+.paso-opcion[aria-pressed='true'] {
+  border-color: var(--lima);
+  background: var(--lima);
+  color: var(--tinta);
+}
+
+.paso-opcion:focus-visible,
+.paso-atras:focus-visible {
+  outline: 3px solid var(--lima-clara);
+  outline-offset: 2px;
+}
+
+.paso-label {
+  font-weight: 700;
+}
+
+.paso-opcional {
+  font-weight: 400;
+  color: #cfc9bb;
+}
+
+.paso-ayuda {
+  margin: 0;
+  font-size: 13px;
+  color: #cfc9bb;
+}
+
+.form-rutina .paso .casilla {
+  margin: 0;
+}
+
+.paso-atras {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--hueso);
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.paso-atras[hidden] {
+  display: none;
+}
+
+.form-rutina .estado:empty {
+  display: none;
+}
+
+.form-rutina-enviado .pasos,
+.form-rutina-enviado .pasos-avance,
+.form-rutina-enviado .paso-atras {
+  display: none;
+}
+
+.form-rutina-enviado .estado {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .paso-opcion:hover {
+    border-color: var(--lima-clara);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pasos-barra span,
+  .paso-opcion {
+    transition: none;
+  }
+}
+
 .form-rutina .boton {
   width: 100%;
   max-width: none;
@@ -282,10 +455,6 @@
   margin: 0;
   font-size: 13px;
   color: #cfc9bb;
-}
-
-.form-rutina-nota.pend {
-  display: none;
 }
 
 .form-rutina .estado {

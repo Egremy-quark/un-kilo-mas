@@ -1,5 +1,6 @@
 ---
 import { capturaCorreoVisible } from '../config/sitio';
+import { PREGUNTAS, TOTAL_PASOS, porcentajeAvance, textoAvance } from '../lib/cuestionario';
 
 const activo = capturaCorreoVisible();
 ---
@@ -12,40 +13,86 @@ const activo = capturaCorreoVisible();
 >
   <p class="form-rutina-kicker">Tu primer mes gratis en la app</p>
   <p class="form-rutina-titulo">Tu primer mes gratis en la app</p>
-  <div class="campo">
-    <label class="form-rutina-label" for="correo">Correo</label>
-    <input
-      id="correo"
-      name="correo"
-      type="email"
-      inputmode="email"
-      autocomplete="email"
-      placeholder="tucorreo@ejemplo.com"
-    />
+
+  <div class="pasos-avance" id="pasos-avance">
+    <div
+      class="pasos-barra"
+      id="pasos-barra"
+      role="progressbar"
+      aria-label="Avance del registro"
+      aria-valuemin="1"
+      aria-valuemax={TOTAL_PASOS}
+      aria-valuenow="1"
+      aria-valuetext={textoAvance(1)}
+    >
+      <span id="pasos-relleno" style={`width: ${porcentajeAvance(1)}%`}></span>
+    </div>
+    <p class="pasos-texto" id="pasos-texto">{textoAvance(1)}</p>
   </div>
-  <div class="trampa" aria-hidden="true">
-    <label for="empresa">Empresa</label>
-    <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
-  </div>
-  <label class="casilla casilla-clara">
-    <input id="aviso-privacidad" type="checkbox" name="aviso" />
-    <span>
-      Acepto el <a href="/privacidad">aviso de privacidad</a>.
-    </span>
-  </label>
-  {
-    activo ? (
-      <button class="boton boton-ancho" type="submit">Empieza gratis</button>
-    ) : (
-      <button class="boton boton-ancho" type="button">Empieza gratis</button>
-    )
-  }
-  {
-    activo ? (
+
+  <div class="pasos" id="pasos">
+    {
+      PREGUNTAS.map((pregunta, indice) => (
+        <fieldset class="paso" data-paso={indice + 1} hidden={indice > 0}>
+          <legend tabindex="-1">{pregunta.pregunta}</legend>
+          <div class="paso-opciones">
+            {pregunta.opciones.map((opcion) => (
+              <button
+                type="button"
+                class="paso-opcion"
+                data-clave={pregunta.clave}
+                data-valor={opcion.valor}
+                aria-pressed="false"
+              >
+                {opcion.texto}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+
+    <fieldset class="paso" data-paso={TOTAL_PASOS} hidden>
+      <legend tabindex="-1">Tu correo</legend>
+      <div class="campo">
+        <label class="paso-label" for="correo">Correo</label>
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          placeholder="tucorreo@ejemplo.com"
+        />
+      </div>
+      <div class="campo">
+        <label class="paso-label" for="whatsapp">WhatsApp <span class="paso-opcional">(opcional)</span></label>
+        <input
+          id="whatsapp"
+          name="whatsapp"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="10 dígitos"
+          aria-describedby="whatsapp-ayuda"
+        />
+        <p class="paso-ayuda" id="whatsapp-ayuda">Para avisarte de tu rutina.</p>
+      </div>
+      <div class="trampa" aria-hidden="true">
+        <label for="empresa">Empresa</label>
+        <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <label class="casilla casilla-clara">
+        <input id="aviso-privacidad" type="checkbox" name="aviso" />
+        <span>
+          Acepto el <a href="/privacidad">aviso de privacidad</a>.
+        </span>
+      </label>
+      <button class="boton boton-ancho" type="submit" id="paso-enviar">Empieza gratis</button>
       <p class="form-rutina-nota">Te mandamos un enlace a tu correo para entrar. Sin tarjeta.</p>
-    ) : (
-      <p class="form-rutina-nota pend">[Se activa cuando esté el aviso de privacidad]</p>
-    )
-  }
-  <p class="estado" id="correo-estado"></p>
+    </fieldset>
+  </div>
+
+  <p class="estado" id="cuenta-estado" role="status"></p>
+  <button type="button" class="paso-atras" id="paso-atras" hidden>Atrás</button>
 </form>

@@ -122,9 +122,8 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
   }
 });
 
-const EXITO =
-  'Listo. Revisa tu correo y toca el enlace para entrar. Si no lo ves, busca en no deseados.';
-const ERROR = 'No pudimos crear tu cuenta. Inténtalo de nuevo en un momento.';
+const FINAL = 'Revisa tu correo: te mandamos el enlace para entrar.';
+const PRONTO = 'El registro abre muy pronto.';
 
 test('formulario y cabecera a 390 y 1440', async ({ page }) => {
   for (const vista of [
@@ -136,27 +135,80 @@ test('formulario y cabecera a 390 y 1440', async ({ page }) => {
     await listo(page);
     await expect(page.getByRole('link', { name: 'Entrar', exact: true })).toHaveCount(0);
     await page.locator('.cabecera').screenshot({ path: `capturas/cabecera-sin-entrar-${vista.nombre}.png` });
-    await page.locator('#form-correo').scrollIntoViewIfNeeded();
-    await page.locator('#form-correo').screenshot({ path: `capturas/formulario-normal-${vista.nombre}.png` });
 
+    // Cuestionario: una pregunta por pantalla, barra de avance y «Atrás».
+    const form = page.locator('#form-correo');
+    const atras = form.getByRole('button', { name: 'Atrás' });
+    const sinDesborde = async () =>
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await form.scrollIntoViewIfNeeded();
+
+    await expect(form.locator('#pasos-texto')).toHaveText('1 de 4');
+    await expect(form.getByText('¿Qué buscas?')).toBeVisible();
+    await expect(atras).toBeHidden();
+    await expect(form.locator('select')).toHaveCount(0);
+    await form.screenshot({ path: `capturas/formulario-paso-1-${vista.nombre}.png` });
+    await form.getByRole('button', { name: 'Ganar músculo' }).click();
+
+    await expect(form.locator('#pasos-texto')).toHaveText('2 de 4');
+    await expect(form.getByText('¿Cuánto llevas entrenando?')).toBeVisible();
+    await expect(atras).toBeVisible();
+    await sinDesborde();
+    await form.screenshot({ path: `capturas/formulario-paso-2-${vista.nombre}.png` });
+
+    // «Atrás» conserva la respuesta y deja cambiarla.
+    await atras.click();
+    await expect(form.locator('#pasos-texto')).toHaveText('1 de 4');
+    await expect(form.getByRole('button', { name: 'Ganar músculo' })).toHaveAttribute('aria-pressed', 'true');
+    await form.getByRole('button', { name: 'Bajar grasa' }).click();
+    await form.getByRole('button', { name: 'Nunca he entrenado' }).click();
+
+    await expect(form.locator('#pasos-texto')).toHaveText('3 de 4');
+    await expect(form.getByText('¿Dónde vas a empezar?')).toBeVisible();
+    await sinDesborde();
+    await form.screenshot({ path: `capturas/formulario-paso-3-${vista.nombre}.png` });
+    await form.getByRole('button', { name: 'En casa' }).click();
+
+    await expect(form.locator('#pasos-texto')).toHaveText('4 de 4');
+    await expect(form.getByLabel('Correo')).toBeVisible();
+    await expect(form.getByLabel(/WhatsApp/)).toBeVisible();
+    await expect(form.getByText('Para avisarte de tu rutina.')).toBeVisible();
+    await sinDesborde();
+    await form.screenshot({ path: `capturas/formulario-paso-4-${vista.nombre}.png` });
+
+    // Validaciones del último paso.
+    const estado = form.locator('#cuenta-estado');
+    await form.getByRole('button', { name: 'Empieza gratis' }).click();
+    await expect(estado).toHaveText('Escribe un correo válido, por ejemplo ana@correo.com.');
+    await form.getByLabel('Correo').fill('ana@correo.com');
+    await form.getByLabel(/WhatsApp/).fill('12345');
+    await form.getByRole('button', { name: 'Empieza gratis' }).click();
+    await expect(estado).toHaveText('Escribe tu WhatsApp con 10 dígitos, o déjalo vacío.');
+    await form.screenshot({ path: `capturas/formulario-error-${vista.nombre}.png` });
+    await form.getByLabel(/WhatsApp/).fill('55 1234 5678');
+    await form.getByRole('button', { name: 'Empieza gratis' }).click();
+    await expect(estado).toHaveText('Para enviarlo, acepta el aviso de privacidad.');
+    await form.getByRole('checkbox').check();
+
+    // El registro sigue apagado (CLAUDE.md, «Estado»): no se envía nada a Supabase.
+    const peticiones: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('supabase')) peticiones.push(r.url());
+    });
+    await form.getByRole('button', { name: 'Empieza gratis' }).click();
+    await expect(estado).toHaveText(PRONTO);
+    expect(peticiones).toEqual([]);
+
+    // Mensaje final, como se verá con el registro encendido.
     await page.evaluate((texto) => {
-      const estado = document.getElementById('correo-estado');
-      if (estado) {
-        estado.classList.remove('estado-error');
-        estado.textContent = texto;
+      document.getElementById('form-correo')?.classList.add('form-rutina-enviado');
+      const nodo = document.getElementById('cuenta-estado');
+      if (nodo) {
+        nodo.classList.remove('estado-error');
+        nodo.textContent = texto;
       }
-    }, EXITO);
-    await page.locator('#form-correo').screenshot({ path: `capturas/formulario-exito-${vista.nombre}.png` });
-
-    await page.evaluate((texto) => {
-      const estado = document.getElementById('correo-estado');
-      if (estado) {
-        estado.classList.add('estado-error');
-        estado.textContent = texto;
-      }
-    }, ERROR);
-    await page.locator('#form-correo').screenshot({ path: `capturas/formulario-error-${vista.nombre}.png` });
-
+    }, FINAL);
+    await form.screenshot({ path: `capturas/formulario-exito-${vista.nombre}.png` });
     await page.evaluate(() => {
       const cabecera = document.querySelector('.cabecera-interior');
       const pie = document.querySelector('.pie-nav');

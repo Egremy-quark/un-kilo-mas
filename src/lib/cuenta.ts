@@ -1,14 +1,19 @@
 import { sitio } from '../config/sitio';
+import { filaLead, limpiarWhatsApp, pasoPendiente, type Respuestas } from './cuestionario';
 import { leerOrigen } from './origen';
 import { supabaseNavegador, supabaseNavegadorListo } from './supabase-cliente';
 
 export const MENSAJE_EXITO =
   'Listo. Revisa tu correo y toca el enlace para entrar. Si no lo ves, busca en no deseados.';
+/** Mensaje final de «Tu primer mes gratis». */
+export const MENSAJE_CUENTA = 'Revisa tu correo: te mandamos el enlace para entrar.';
 export const MENSAJE_LIMITE =
   'Ya te mandamos un enlace hace poco. Revisa tu correo o inténtalo en unos minutos.';
 export const MENSAJE_ERROR = 'No pudimos crear tu cuenta. Inténtalo de nuevo en un momento.';
 export const MENSAJE_CORREO = 'Escribe un correo válido, por ejemplo ana@correo.com.';
 export const MENSAJE_AVISO = 'Para enviarlo, acepta el aviso de privacidad.';
+export const MENSAJE_WHATSAPP = 'Escribe tu WhatsApp con 10 dígitos, o déjalo vacío.';
+export const MENSAJE_RESPUESTAS = 'Te falta contestar una pregunta.';
 
 const CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,28 +29,44 @@ export function correoValido(correo: string): boolean {
 /**
  * Crea la cuenta de prueba en la plataforma con un enlace mágico.
  * No manda rol ni plan: el disparador de la plataforma asigna el perfil.
+ * Con `respuestas`, antes guarda el lead del cuestionario. Si el lead falla, la cuenta se crea igual.
  */
 export async function crearCuentaPrueba(opciones: {
   correo: string;
   aviso: boolean;
   trampa: string;
   captchaToken?: string;
+  respuestas?: Respuestas;
+  whatsapp?: string;
 }): Promise<RespuestaCuenta> {
   const correo = opciones.correo.trim().toLowerCase();
   if (!correoValido(correo)) {
     return { ok: false, mensaje: MENSAJE_CORREO };
   }
+  if (opciones.respuestas && pasoPendiente(opciones.respuestas) !== null) {
+    return { ok: false, mensaje: MENSAJE_RESPUESTAS };
+  }
+  const whatsapp = limpiarWhatsApp(opciones.whatsapp ?? '');
+  if (!whatsapp.ok) {
+    return { ok: false, mensaje: MENSAJE_WHATSAPP };
+  }
   if (!opciones.aviso) {
     return { ok: false, mensaje: MENSAJE_AVISO };
   }
   if (opciones.trampa.trim()) {
-    return { ok: true, mensaje: MENSAJE_EXITO };
+    return { ok: true, mensaje: MENSAJE_CUENTA };
   }
   if (!supabaseNavegadorListo()) {
     return { ok: false, mensaje: MENSAJE_ERROR };
   }
 
   const utm = leerOrigen();
+  if (opciones.respuestas) {
+    await guardarLeadCuestionario(
+      filaLead({ correo, respuestas: opciones.respuestas, whatsapp: whatsapp.valor, utm }),
+    );
+  }
+
   const data: Record<string, string | boolean> = {
     acepta_aviso: true,
   };
@@ -68,9 +89,22 @@ export async function crearCuentaPrueba(opciones: {
     },
   });
 
-  if (!error) return { ok: true, mensaje: MENSAJE_EXITO };
+  if (!error) return { ok: true, mensaje: MENSAJE_CUENTA };
   if (error.status === 429) return { ok: false, mensaje: MENSAJE_LIMITE };
   return { ok: false, mensaje: MENSAJE_ERROR };
+}
+
+/**
+ * Inserta el lead del cuestionario. Sin .select(): el anónimo no puede leer.
+ * Nunca lanza ni detiene el registro: devuelve `false` si no se pudo guardar.
+ */
+async function guardarLeadCuestionario(fila: Record<string, string | boolean | null>): Promise<boolean> {
+  try {
+    const { error } = await supabaseNavegador().from('leads').insert(fila);
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 /** Si una calculadora pide correo, inserta el lead. Sin .select(): el anónimo no puede leer. */
@@ -98,3 +132,4 @@ export async function guardarLeadCalculadora(
   if (error) return { ok: false, mensaje: MENSAJE_ERROR };
   return { ok: true, mensaje: MENSAJE_EXITO };
 }
+

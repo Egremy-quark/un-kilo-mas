@@ -18,7 +18,7 @@ Astro 7, 100 % estático (`output: 'static'`), sin servidor ni clave de servicio
 
 ```bash
 npm run dev        # o: astro dev --background (ver AGENTS.md)
-npm test           # vitest: cálculos, cuenta y relleno (este último compila el sitio)
+npm test           # vitest: cálculos, cuenta, cuestionario, UTM y relleno (este último compila el sitio)
 npm run build
 npm run capturas   # build + playwright
 ```
@@ -43,12 +43,18 @@ Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publi
 - **TikTok**: `sitio.yohan.tiktok` (hoy `[POR DEFINIR]`). Al ponerle el usuario aparece solo en Hero, Quién es Yohan y pie.
 - «El camino» se fusionó en «Un camino, tres pasos». `Camino.astro` quedó sin uso y falta borrarlo.
 
-El formulario **todavía no envía** (va en otra tarea; en L1 no se tocó `FormularioRutina.astro` ni `cuenta.ts`). Solo envía cuando se cumplen las tres:
+Tarea L2 hecha (cuestionario antes de crear la cuenta), **sin publicar**:
+
+- El formulario «Tu primer mes gratis» va por pasos dentro de la misma tarjeta: ¿Qué buscas? → ¿Cuánto llevas entrenando? → ¿Dónde vas a empezar? → correo, WhatsApp opcional y aviso. Barra «1 de 4» y «Atrás». Preguntas, valores y pasos en `src/lib/cuestionario.ts`; la pantalla en `FormularioRutina.astro` y `src/scripts/rutina.ts`.
+- Al enviar, `crearCuentaPrueba` (`src/lib/cuenta.ts`) inserta primero el lead en `leads` (origen `prueba-gratis`, respuestas, WhatsApp solo dígitos, los cuatro UTM recortados a 80) y después llama a `signInWithOtp` como antes. Si el lead falla, la cuenta se crea igual. Mensaje final: «Revisa tu correo: te mandamos el enlace para entrar.»
+- Los UTM se guardan en `sessionStorage` en la primera visita (`src/lib/origen.ts`).
+- **Ojo, base de datos (revisado el 2 dic 2026):** la tabla `leads` de Supabase todavía NO tiene las columnas `objetivo`, `experiencia`, `lugar` y `whatsapp`. La migración `20261202220254_leads_cuestionario.sql` está escrita en el repo de la app y falta aplicarla. Hasta entonces el insert del lead falla (la cuenta se crearía de todos modos, pero las respuestas se pierden). Aplicarla antes de encender el formulario.
+- El disparador de la plataforma ya inserta un lead sin respuestas al crear el usuario, así que cada registro deja dos filas en `leads`. Pendiente decidir si se deja así.
+
+El formulario **todavía no envía**: con el registro apagado, los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Solo envía cuando se cumplen las tres:
 1. `correo.activo = true` (hoy `false`),
 2. el aviso de privacidad no tiene `[POR DEFINIR]` (hoy está todo pendiente),
 3. `urlPlataforma` es una URL `https://` (hoy `[POR DEFINIR]`; la app vive en https://un-kilo-mas-app.vercel.app).
-
-Ojo: la nota «[Se activa cuando esté el aviso de privacidad]» sigue en el HTML del formulario, oculta con CSS (`.form-rutina-nota.pend` en `secciones.css`). El botón «Empieza gratis» se ve normal pero aún no hace nada. Resolverlo en la tarea del formulario.
 
 También pendientes: dominio, Instagram de la marca, TikTok de Yohan, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching, foto de Yohan en `/coaching` (hoy sale un círculo «Foto de Yohan»). Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados.
 

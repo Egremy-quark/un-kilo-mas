@@ -6,15 +6,21 @@ import {
   guardarLeadCalculadora,
   MENSAJE_AVISO,
   MENSAJE_CORREO,
+  MENSAJE_CUENTA,
   MENSAJE_ERROR,
   MENSAJE_EXITO,
   MENSAJE_LIMITE,
+  MENSAJE_RESPUESTAS,
+  MENSAJE_WHATSAPP,
 } from './cuenta';
 
-const { otp, insert } = vi.hoisted(() => ({
+const { otp, insert, origen } = vi.hoisted(() => ({
   otp: vi.fn(),
   insert: vi.fn(),
+  origen: vi.fn(() => ({})),
 }));
+
+vi.mock('./origen', () => ({ leerOrigen: origen }));
 
 vi.mock('./supabase-cliente', () => ({
   supabaseNavegadorListo: () => true,
@@ -28,6 +34,8 @@ describe('cuenta de prueba', () => {
   afterEach(() => {
     otp.mockReset();
     insert.mockReset();
+    origen.mockReset();
+    origen.mockReturnValue({});
   });
 
   it('rechaza un correo inválido sin llamar a Supabase', async () => {
@@ -58,8 +66,9 @@ describe('cuenta de prueba', () => {
       aviso: true,
       trampa: 'bot',
     });
-    expect(resultado).toEqual({ ok: true, mensaje: MENSAJE_EXITO });
+    expect(resultado).toEqual({ ok: true, mensaje: MENSAJE_CUENTA });
     expect(otp).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it('manda el enlace mágico sin rol ni plan', async () => {
@@ -69,7 +78,8 @@ describe('cuenta de prueba', () => {
       aviso: true,
       trampa: '',
     });
-    expect(resultado).toEqual({ ok: true, mensaje: MENSAJE_EXITO });
+    expect(resultado).toEqual({ ok: true, mensaje: MENSAJE_CUENTA });
+    expect(MENSAJE_CUENTA).toBe('Revisa tu correo: te mandamos el enlace para entrar.');
     expect(otp).toHaveBeenCalledTimes(1);
     const argumento = otp.mock.calls[0]?.[0] as {
       email: string;
@@ -101,6 +111,85 @@ describe('cuenta de prueba', () => {
       expect.objectContaining({ correo: 'ana@correo.com', origen: 'calculadora-1rm' }),
     );
     expect(insert.mock.results[0]?.value).not.toHaveProperty('select');
+  });
+});
+
+describe('cuestionario antes de crear la cuenta', () => {
+  afterEach(() => {
+    otp.mockReset();
+    insert.mockReset();
+    origen.mockReset();
+    origen.mockReturnValue({});
+  });
+
+  const respuestas = { objetivo: 'ganar_musculo', experiencia: 'nunca', lugar: 'casa' };
+  const base = { correo: ' Ana@Correo.com ', aviso: true, trampa: '', respuestas };
+  const utm = { utm_source: 'tiktok', utm_medium: 'bio', utm_campaign: 'yohan', utm_content: 'video-3' };
+
+  it('guarda el lead con respuestas, WhatsApp y UTM, y después crea la cuenta', async () => {
+    origen.mockReturnValue(utm);
+    const orden: string[] = [];
+    insert.mockImplementation(async () => {
+      orden.push('lead');
+      return { error: null };
+    });
+    otp.mockImplementation(async () => {
+      orden.push('cuenta');
+      return { error: null };
+    });
+    const resultado = await crearCuentaPrueba({ ...base, whatsapp: '55 1234 5678' });
+    expect(resultado).toEqual({ ok: true, mensaje: MENSAJE_CUENTA });
+    expect(orden).toEqual(['lead', 'cuenta']);
+    expect(insert).toHaveBeenCalledWith({
+      correo: 'ana@correo.com',
+      origen: 'prueba-gratis',
+      aviso_aceptado: true,
+      objetivo: 'ganar_musculo',
+      experiencia: 'nunca',
+      lugar: 'casa',
+      whatsapp: '5512345678',
+      ...utm,
+    });
+    // Sin .select(): el anónimo no puede leer leads.
+    expect(insert.mock.results[0]?.value).not.toHaveProperty('select');
+    const argumento = otp.mock.calls[0]?.[0] as { email: string; options: { data: Record<string, unknown> } };
+    expect(argumento.email).toBe('ana@correo.com');
+    expect(argumento.options.data).toMatchObject(utm);
+    expect(argumento.options.data).not.toHaveProperty('rol');
+    expect(argumento.options.data).not.toHaveProperty('plan');
+  });
+
+  it('si el lead falla, la cuenta se crea igual', async () => {
+    otp.mockResolvedValue({ error: null });
+    insert.mockResolvedValue({ error: { message: 'no existe la columna' } });
+    expect(await crearCuentaPrueba(base)).toEqual({ ok: true, mensaje: MENSAJE_CUENTA });
+    expect(otp).toHaveBeenCalledTimes(1);
+
+    insert.mockRejectedValue(new Error('sin red'));
+    expect(await crearCuentaPrueba(base)).toEqual({ ok: true, mensaje: MENSAJE_CUENTA });
+    expect(otp).toHaveBeenCalledTimes(2);
+  });
+
+  it('sin WhatsApp manda null', async () => {
+    otp.mockResolvedValue({ error: null });
+    insert.mockResolvedValue({ error: null });
+    await crearCuentaPrueba(base);
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ whatsapp: null, utm_source: null }));
+  });
+
+  it('un WhatsApp mal escrito o una pregunta sin contestar no envían nada', async () => {
+    expect((await crearCuentaPrueba({ ...base, whatsapp: '12345' })).mensaje).toBe(MENSAJE_WHATSAPP);
+    expect(
+      (await crearCuentaPrueba({ ...base, respuestas: { ...respuestas, lugar: null } })).mensaje,
+    ).toBe(MENSAJE_RESPUESTAS);
+    expect(insert).not.toHaveBeenCalled();
+    expect(otp).not.toHaveBeenCalled();
+  });
+
+  it('sin respuestas (uso anterior) no inserta lead', async () => {
+    otp.mockResolvedValue({ error: null });
+    await crearCuentaPrueba({ correo: 'ana@correo.com', aviso: true, trampa: '' });
+    expect(insert).not.toHaveBeenCalled();
   });
 });
 
