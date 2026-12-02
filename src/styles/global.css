@@ -215,11 +215,6 @@ button {
   background: var(--lima);
 }
 
-.pend {
-  color: var(--gris);
-  font-weight: 600;
-}
-
 .cabecera-entrar {
   display: none;
   align-items: center;
@@ -899,6 +894,10 @@ select {
   }
 }
 
+.cupo-uno {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .cupo article {
   padding-top: 0.75rem;
   border-top: 4px solid var(--lima);
@@ -916,17 +915,6 @@ select {
   font-size: 72px;
   line-height: 0.92;
   font-variant-numeric: tabular-nums;
-}
-
-.dato-grande.marca-pendiente,
-.marca-pendiente {
-  color: var(--gris);
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 600;
-  font-size: 1.15rem;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .bloque {

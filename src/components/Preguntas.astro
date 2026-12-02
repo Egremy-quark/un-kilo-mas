@@ -1,4 +1,7 @@
 ---
+import { sitio } from '../config/sitio';
+import { formatearPrecio } from '../lib/formato';
+
 const preguntas = [
   {
     pregunta: 'Me da pena ir al gym, ¿qué hago?',
@@ -21,7 +24,7 @@ const preguntas = [
   {
     pregunta: '¿Qué incluye el coaching y cuánto cuesta?',
     respuesta:
-      'Programas, mesociclos, nutrición y corrección de técnica. Cupo y precio aún no están publicados.',
+      `Programas, mesociclos, nutrición y corrección de técnica. Cuesta ${formatearPrecio(sitio.planes.coaching.precio)} al mes.`,
   },
   {
     pregunta: '¿Las calculadoras son exactas?',
@@ -33,7 +36,7 @@ const preguntas = [
     respuesta:
       'Mientras el aviso de privacidad esté pendiente, el formulario no envía nada. Cuando se active, tu correo crea una cuenta en la app: primer mes gratis, empezando por la Rutina 01.',
   },
-] as const;
+];
 ---
 
 <section class="banda banda-hueso" id="preguntas" aria-labelledby="preguntas-titulo">

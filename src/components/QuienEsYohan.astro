@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { sitio } from '../config/sitio';
-import { clasePendiente } from '../lib/pendiente';
-import { urlInstagram } from '../lib/marca';
+import { datoListo } from '../lib/pendiente';
+import { urlInstagram, urlTikTok } from '../lib/marca';
 import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
 
 const instagram = urlInstagram(sitio.yohan.instagram);
+const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
+const certificado = datoListo(sitio.yohan.certificado);
 ---
 
 <section class="banda banda-hueso" id="yohan" aria-labelledby="yohan-titulo">
@@ -23,10 +25,15 @@ const instagram = urlInstagram(sitio.yohan.instagram);
         <p class="yohan-nombre">
           Yohan · <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
         </p>
+        {
+          tiktok && (
+            <p class="yohan-red">
+              <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
+            </p>
+          )
+        }
         <ul class="yohan-creditos">
-          <li>
-            Entrenador certificado <span class={clasePendiente(sitio.yohan.certificado)}>{sitio.yohan.certificado}</span>
-          </li>
+          {certificado && <li>Entrenador certificado {certificado}</li>}
           <li>Carrera de nutrición</li>
           <li>Competidor de powerlifting</li>
           <li>Competidor de culturismo natural</li>
@@ -36,9 +43,7 @@ const instagram = urlInstagram(sitio.yohan.instagram);
     <div class="yohan-texto">
       <h2 id="yohan-titulo">Quién es <em>Yohan</em></h2>
       <ul class="yohan-creditos solo-escritorio">
-        <li>
-          Entrenador certificado <span class={clasePendiente(sitio.yohan.certificado)}>{sitio.yohan.certificado}</span>
-        </li>
+        {certificado && <li>Entrenador certificado {certificado}</li>}
         <li>Carrera de nutrición</li>
         <li>Competidor de powerlifting y de culturismo natural</li>
       </ul>
@@ -48,7 +53,14 @@ const instagram = urlInstagram(sitio.yohan.instagram);
       </p>
       <div class="yohan-enlaces">
         <a href="/coaching#historia">Leer su historia</a>
-        <a class="solo-escritorio" href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
+        <a class="solo-escritorio" href={instagram} rel="noopener noreferrer">
+          {tiktok ? `Instagram @${sitio.yohan.instagram}` : `@${sitio.yohan.instagram}`}
+        </a>
+        {
+          tiktok && (
+            <a class="solo-escritorio" href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok @{tiktok}</a>
+          )
+        }
       </div>
     </div>
   </div>

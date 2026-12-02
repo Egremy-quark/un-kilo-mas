@@ -28,6 +28,9 @@ export interface Sitio {
   instagramMarca: string;
   yohan: {
     instagram: string;
+    /** Usuario de TikTok, sin @. Mientras sea [POR DEFINIR], no se muestra. */
+    tiktok: string;
+    /** Quién lo certifica. Mientras sea [POR DEFINIR], el sitio no dice «certificado». */
     certificado: string;
     /** Ruta pública cuando exista la foto. Si queda null, se usa src/assets/yohan.jpg en cuanto el archivo esté. */
     foto: string | null;
@@ -48,9 +51,19 @@ export interface Sitio {
     rutina02Nombre: string;
   };
   testimonios: Testimonio[];
+  /**
+   * Precios en pesos mexicanos. Son los mismos de la plataforma
+   * (unKiloMasAPP/src/config/plataforma.ts): si cambian allá, se cambian aquí.
+   */
+  planes: {
+    prueba: { dias: number };
+    rutaMensual: { precio: number; mesesAprox: number };
+    rutaCompleta: { precio: number };
+    coaching: { precio: number };
+  };
   coaching: {
+    /** Lugares disponibles. Mientras sea [POR DEFINIR], no se muestra. El precio va en `planes`. */
     cupo: string;
-    precio: string;
     /** Número con código de país, solo dígitos. Mientras sea placeholder, WhatsApp queda desactivado. */
     whatsapp: string;
     incluye: {
@@ -88,6 +101,7 @@ export const sitio: Sitio = {
   instagramMarca: '[POR DEFINIR]',
   yohan: {
     instagram: 'yohantrainer',
+    tiktok: '[POR DEFINIR]',
     certificado: '[POR DEFINIR]',
     foto: null,
     historia: {
@@ -164,9 +178,14 @@ export const sitio: Sitio = {
       autorizado: true,
     },
   ],
+  planes: {
+    prueba: { dias: 30 },
+    rutaMensual: { precio: 200, mesesAprox: 8 },
+    rutaCompleta: { precio: 1400 },
+    coaching: { precio: 2000 },
+  },
   coaching: {
     cupo: '[POR DEFINIR]',
-    precio: '[POR DEFINIR]',
     whatsapp: '[POR DEFINIR]',
     incluye: {
       programas: '[CONTENIDO POR YOHAN]',

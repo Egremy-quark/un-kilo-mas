@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import inicio from '../assets/app/inicio.png';
+import serie from '../assets/app/serie.png';
+import avance from '../assets/app/avance.png';
+
+/** Recortes de capturas reales de la app (390 px), sin nombre ni correo del cliente. */
+const pantallas = [
+  {
+    foto: inicio,
+    alt: 'Pantalla de inicio de la app: Rutina 01, Base articular, con el botón «Hacer la sesión de hoy».',
+    titulo: 'Abres y ya sabes qué toca',
+  },
+  {
+    foto: serie,
+    alt: 'Pantalla para registrar una serie de peso muerto: 80 kilos por 5 repeticiones y el botón «Guardar serie».',
+    titulo: 'Anotas cada serie',
+  },
+  {
+    foto: avance,
+    alt: 'Pantalla «Tu avance»: 15 sesiones, gráfica de 1RM estimado, mejor serie y volumen.',
+    titulo: 'Ves tu avance',
+  },
+] as const;
+---
+
+<div class="app-muestra">
+  <h3 class="app-muestra-titulo">Así se ve la app</h3>
+  <ul class="app-pantallas">
+    {
+      pantallas.map((pantalla) => (
+        <li class="app-pantalla">
+          <div class="app-marco">
+            <Image
+              src={pantalla.foto}
+              alt={pantalla.alt}
+              width={390}
+              height={720}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <p>{pantalla.titulo}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="app-muestra-desliza solo-movil">Desliza para ver las tres pantallas.</p>
+</div>

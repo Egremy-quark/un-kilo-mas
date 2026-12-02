@@ -1,0 +1,76 @@
+---
+import { sitio } from '../config/sitio';
+import { formatearPrecio } from '../lib/formato';
+
+const { prueba, rutaMensual, rutaCompleta, coaching } = sitio.planes;
+
+interface Plan {
+  nombre: string;
+  precio: string;
+  periodo: string;
+  texto: string;
+  destacado?: boolean;
+  boton?: { texto: string; href: string };
+}
+
+const planes: Plan[] = [
+  {
+    nombre: 'Prueba gratis',
+    precio: 'Gratis',
+    periodo: `${prueba.dias} días`,
+    texto: `Rutina 01 «Base articular» y Rutina 02 «${sitio.programa.rutina02Nombre}».`,
+    destacado: true,
+    boton: { texto: 'Empieza gratis', href: '#rutina' },
+  },
+  {
+    nombre: 'Ruta +1',
+    precio: formatearPrecio(rutaMensual.precio),
+    periodo: 'al mes',
+    texto: `Un programa de unos ${rutaMensual.mesesAprox} meses con las rutinas ya hechas. A tu ritmo, sin entrenador.`,
+  },
+  {
+    nombre: 'Ruta +1 completa',
+    precio: formatearPrecio(rutaCompleta.precio),
+    periodo: 'un solo pago',
+    texto: 'El mismo programa Ruta +1, pagado de una vez.',
+  },
+  {
+    nombre: 'Coaching con Yohan',
+    precio: formatearPrecio(coaching.precio),
+    periodo: 'al mes',
+    texto: 'Rutina personalizada y alguien que ajusta tu plan.',
+    boton: { texto: 'Quiero entrar al coaching', href: '/coaching' },
+  },
+];
+---
+
+<section class="banda banda-blanco" id="planes" aria-labelledby="planes-titulo">
+  <div class="columna">
+    <h2 id="planes-titulo">Planes y <em>precios</em></h2>
+    <ul class="planes">
+      {
+        planes.map((plan) => (
+          <li class:list={['card', 'plan', { 'plan-destacado': plan.destacado }]}>
+            <h3 class="plan-nombre">{plan.nombre}</h3>
+            <p class="plan-precio">
+              <span class="plan-cifra">{plan.precio}</span>
+              <span class="plan-periodo">{plan.periodo}</span>
+            </p>
+            <p class="plan-texto">{plan.texto}</p>
+            {plan.boton && (
+              <a
+                class:list={['boton', 'boton-ancho', 'plan-boton', { 'boton-secundario': !plan.destacado }]}
+                href={plan.boton.href}
+              >
+                {plan.boton.texto}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="planes-nota">
+      Empiezas con la prueba gratis. Al terminarla, eliges en la app cómo seguir.
+    </p>
+  </div>
+</section>

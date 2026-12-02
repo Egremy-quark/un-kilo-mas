@@ -12,6 +12,14 @@ export function formatearNumero(valor: number): string {
   return negativo ? `-${cuerpo}` : cuerpo;
 }
 
+/** Precio en pesos con coma de miles: $200 MXN, $1,400 MXN */
+export function formatearPrecio(pesos: number): string {
+  const entero = Math.round(pesos)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `$${entero} MXN`;
+}
+
 export function redondearAlPaso(valor: number, paso: number): number {
   const escalado = Number((valor / paso).toFixed(8));
   const pasos = Math.round(escalado);

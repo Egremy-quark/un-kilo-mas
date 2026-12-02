@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvisoMedico from '../components/AvisoMedico.astro';
-import Camino from '../components/Camino.astro';
 import Cierre from '../components/Cierre.astro';
 import CoachingBloque from '../components/CoachingBloque.astro';
 import Comparativa from '../components/Comparativa.astro';
 import Hero from '../components/Hero.astro';
+import Planes from '../components/Planes.astro';
 import Preguntas from '../components/Preguntas.astro';
 import QuienEsYohan from '../components/QuienEsYohan.astro';
 import RamaNutricion from '../components/RamaNutricion.astro';
@@ -37,7 +37,6 @@ const mostrarComida = !esPendiente(sitio.calculadoras.proteina.comidaMexicana);
   <Testimonios />
   <TresPasos />
   <RamaRutina />
-  <Camino />
 
   <section id="calculadoras" class="banda banda-blanco calculadora" aria-label="Calculadoras">
     <div class="columna">
@@ -209,6 +208,7 @@ const mostrarComida = !esPendiente(sitio.calculadoras.proteina.comidaMexicana);
   {sitio.nutricion.activo && <RamaNutricion />}
 
   <Comparativa />
+  <Planes />
   <CoachingBloque />
   <QuienEsYohan />
   <Videos />

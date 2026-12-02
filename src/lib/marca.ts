@@ -12,6 +12,10 @@ export function partesNombre(nombre: string): { resto: string; clave: string } {
   return { resto: palabras.join(' '), clave };
 }
 
+export function urlTikTok(usuario: string): string {
+  return `https://www.tiktok.com/@${usuario.replace(/^@/, '')}`;
+}
+
 export function urlInstagram(usuario: string): string {
   return `https://instagram.com/${usuario.replace(/^@/, '')}`;
 }

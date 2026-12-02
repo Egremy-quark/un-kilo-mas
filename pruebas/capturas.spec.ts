@@ -33,7 +33,9 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
     await expect(page).toHaveTitle(/Llega al gym/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('sabiendo qué hacer');
     await expect(page.getByRole('link', { name: 'Empieza gratis' }).first()).toBeVisible();
-    await expect(page.getByText('[Se activa cuando esté el aviso de privacidad]')).toBeVisible();
+    await expect(page.getByText('[Se activa cuando esté el aviso de privacidad]')).toBeHidden();
+    await expect(page.locator('main')).not.toContainText(/\[POR DEFINIR\]|\[CONTENIDO POR YOHAN\]|\[Duración/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `capturas/inicio-${vista.nombre}.png`, fullPage: true });
   }
 
@@ -115,7 +117,7 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
     await page.setViewportSize({ width: vista.width, height: vista.height });
     await page.goto('/privacidad');
     await listo(page);
-    await expect(page.getByRole('heading', { name: 'Responsable' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('privacidad');
     await page.screenshot({ path: `capturas/privacidad-${vista.nombre}.png`, fullPage: true });
   }
 });

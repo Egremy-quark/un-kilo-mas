@@ -6,7 +6,8 @@ import Sello from '../components/Sello.astro';
 import Testimonios from '../components/Testimonios.astro';
 import { FASES_PROGRAMA } from '../datos/programa';
 import { sitio } from '../config/sitio';
-import { clasePendiente } from '../lib/pendiente';
+import { formatearPrecio } from '../lib/formato';
+import { datoListo } from '../lib/pendiente';
 import { urlInstagram } from '../lib/marca';
 import yohanAntes from '../assets/testimonios/yohan-antes.jpg';
 import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
@@ -18,6 +19,8 @@ const incluye = [
   ['Corrección de técnica', sitio.coaching.incluye.tecnica],
 ] as const;
 
+const cupo = datoListo(sitio.coaching.cupo);
+const precio = formatearPrecio(sitio.planes.coaching.precio);
 const instagram = urlInstagram(sitio.yohan.instagram);
 const whatsappListo = /^\d{8,15}$/.test(sitio.coaching.whatsapp);
 const historia = sitio.yohan.historia;
@@ -114,7 +117,7 @@ const historia = sitio.yohan.historia;
           incluye.map(([tituloIncluye, texto]) => (
             <li>
               <h3>{tituloIncluye}</h3>
-              <p class={clasePendiente(texto)}>{texto}</p>
+              {datoListo(texto) && <p>{texto}</p>}
             </li>
           ))
         }
@@ -122,16 +125,21 @@ const historia = sitio.yohan.historia;
     </section>
 
     <section class="bloque" aria-labelledby="cupo">
-      <h2 id="cupo">Cupo y precio</h2>
-      <div class="cupo">
+      <h2 id="cupo">{cupo ? 'Cupo y precio' : 'Precio'}</h2>
+      <div class:list={['cupo', { 'cupo-uno': !cupo }]}>
+        {
+          cupo && (
+            <article>
+              <p class="dato-etiqueta">Cupo</p>
+              <p class="dato-grande">{cupo}</p>
+              <p>lugares</p>
+            </article>
+          )
+        }
         <article>
-          <p class="dato-etiqueta">Cupo</p>
-          <p class:list={['dato-grande', clasePendiente(sitio.coaching.cupo)]}>{sitio.coaching.cupo}</p>
-          <p>lugares</p>
-        </article>
-        <article>
-          <p class="dato-etiqueta">Precio</p>
-          <p class:list={['dato-grande', clasePendiente(sitio.coaching.precio)]}>{sitio.coaching.precio}</p>
+          {cupo && <p class="dato-etiqueta">Precio</p>}
+          <p class="dato-grande">{precio}</p>
+          <p>al mes</p>
         </article>
       </div>
     </section>

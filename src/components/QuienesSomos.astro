@@ -1,6 +1,7 @@
 ---
 import GraficaMesociclo from './GraficaMesociclo.astro';
 import { sitio } from '../config/sitio';
+import { datoListo } from '../lib/pendiente';
 
 /**
  * Explicación corta de la marca, escrita para quien lee.
@@ -32,7 +33,7 @@ import { sitio } from '../config/sitio';
     </div>
 
     <p class="quienes-sello">
-      Yohan es entrenador certificado, con carrera de nutrición, y competidor de powerlifting y de
+      Yohan es {datoListo(sitio.yohan.certificado) ? 'entrenador certificado' : 'entrenador'}, con carrera de nutrición, y competidor de powerlifting y de
       culturismo natural.
     </p>
     <p class="quienes-historia">

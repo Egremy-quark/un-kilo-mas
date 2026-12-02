@@ -1,11 +1,11 @@
 ---
 import { sitio } from '../config/sitio';
-import { clasePendiente } from '../lib/pendiente';
+import { datoListo } from '../lib/pendiente';
+import { urlInstagram } from '../lib/marca';
 import Papoi from './figuras/Papoi.astro';
 import Youssef from './figuras/Youssef.astro';
 
-const instagramMarca = sitio.instagramMarca;
-const pendiente = instagramMarca.includes('[POR DEFINIR]');
+const instagramMarca = datoListo(sitio.instagramMarca)?.replace(/^@/, '');
 ---
 
 <section class="banda banda-blanco" id="videos" aria-labelledby="videos-titulo">
@@ -18,13 +18,9 @@ const pendiente = instagramMarca.includes('[POR DEFINIR]');
       <h2 id="videos-titulo">Aprende con <em>Papoi y Youssef</em></h2>
       <p>Cada semana Papoi la riega y Youssef se lo deja simple. Un concepto por vídeo.</p>
       {
-        pendiente ? (
-          <p class="videos-enlace">
-            Síguenos en Instagram <span class={clasePendiente(instagramMarca)}>{instagramMarca}</span>
-          </p>
-        ) : (
-          <a class="videos-enlace" href={`https://instagram.com/${instagramMarca.replace(/^@/, '')}`}>
-            Síguenos en Instagram @{instagramMarca.replace(/^@/, '')}
+        instagramMarca && (
+          <a class="videos-enlace" href={urlInstagram(instagramMarca)} rel="noopener noreferrer">
+            Síguenos en Instagram @{instagramMarca}
           </a>
         )
       }

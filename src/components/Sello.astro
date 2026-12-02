@@ -1,6 +1,6 @@
 ---
 import { sitio } from '../config/sitio';
-import { esPendiente } from '../lib/pendiente';
+import { datoListo } from '../lib/pendiente';
 import { urlInstagram } from '../lib/marca';
 import Foto from './Foto.astro';
 
@@ -10,7 +10,7 @@ interface Props {
 
 const { compacto = false } = Astro.props;
 const instagram = urlInstagram(sitio.yohan.instagram);
-const certificadoPendiente = esPendiente(sitio.yohan.certificado);
+const certificado = datoListo(sitio.yohan.certificado);
 ---
 
 <aside class:list={['sello', compacto ? 'sello-compacto' : 'sello-grande']} aria-label="Credenciales de Yohan">
@@ -18,7 +18,7 @@ const certificadoPendiente = esPendiente(sitio.yohan.certificado);
   {
     compacto ? (
       <div>
-        <p class="sello-compacto-texto">Con Yohan, entrenador certificado</p>
+        <p class="sello-compacto-texto">{certificado ? 'Con Yohan, entrenador certificado' : 'Con Yohan, entrenador'}</p>
         <a href={instagram} rel="noopener noreferrer">
           @{sitio.yohan.instagram}
         </a>
@@ -29,15 +29,14 @@ const certificadoPendiente = esPendiente(sitio.yohan.certificado);
           Yohan · <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a>
         </p>
         <ul>
-          <li>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12.5 9.2 17.8 20 6.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>
-              Entrenador certificado{' '}
-              <span class:list={{ 'marca-pendiente': certificadoPendiente }}>{sitio.yohan.certificado}</span>
-            </span>
-          </li>
+          {certificado && (
+            <li>
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12.5 9.2 17.8 20 6.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Entrenador certificado {certificado}</span>
+            </li>
+          )}
           <li>
             <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 12.5 9.2 17.8 20 6.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />

@@ -1,10 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { sitio } from '../config/sitio';
-import { urlInstagram } from '../lib/marca';
+import { urlInstagram, urlTikTok } from '../lib/marca';
+import { datoListo } from '../lib/pendiente';
 import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
 
 const instagram = urlInstagram(sitio.yohan.instagram);
+const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
+const certificado = datoListo(sitio.yohan.certificado);
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -29,8 +32,17 @@ const instagram = urlInstagram(sitio.yohan.instagram);
         loading="eager"
       />
       <p>
-        <b>Con Yohan, entrenador certificado</b>
-        <span>Carrera de nutrición · <a href={instagram} rel="noopener noreferrer">@{sitio.yohan.instagram}</a></span>
+        <b>{certificado ? 'Con Yohan, entrenador certificado' : 'Con Yohan, entrenador'}</b>
+        <span>
+          Carrera de nutrición · <a href={instagram} rel="noopener noreferrer">{tiktok ? 'Instagram' : `@${sitio.yohan.instagram}`}</a>{
+            tiktok && (
+              <>
+                {' · '}
+                <a href={urlTikTok(tiktok)} rel="noopener noreferrer">TikTok</a>
+              </>
+            )
+          }
+        </span>
       </p>
     </aside>
   </div>

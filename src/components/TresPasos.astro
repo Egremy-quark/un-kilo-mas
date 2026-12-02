@@ -2,17 +2,21 @@
 const pilares = [
   {
     numero: '1',
+    donde: 'En casa · Rutina 01',
     titulo: 'Empiezas desde cero.',
     texto:
       'Muchos programas asumen que ya tuviste buena educación física. Aquí se empieza de verdad desde cero, en tu casa.',
   },
   {
     numero: '2',
+    donde: 'En el gym · Rutina 02',
     titulo: 'Avanzas con números.',
-    texto: 'Un kilo más, o una repetición más. Poquito, pero cada semana, y anotado.',
+    texto:
+      'Un kilo más, o una repetición más. Poquito, pero cada semana, y anotado. Las calculadoras te dicen cuánto cargar.',
   },
   {
     numero: '3',
+    donde: 'Con Yohan · Coaching',
     titulo: 'Un entrenador real, cuando lo necesites.',
     texto: 'Cuando quieras que alguien ajuste tu plan, entreno y alimentación, está Yohan.',
   },
@@ -22,18 +26,19 @@ const pilares = [
 <section class="banda banda-hueso" id="que-es" aria-labelledby="que-es-titulo">
   <div class="columna">
     <h2 id="que-es-titulo">Un camino, <em>tres pasos</em></h2>
-    <ul class="pilares">
+    <ol class="pilares">
       {
         pilares.map((pilar) => (
           <li class="card pilar">
             <span class="pilar-numero" aria-hidden="true">
               {pilar.numero}
             </span>
+            <p class="kicker pilar-donde">{pilar.donde}</p>
             <p class="pilar-titulo">{pilar.titulo}</p>
             <p class="pilar-texto">{pilar.texto}</p>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </div>
 </section>

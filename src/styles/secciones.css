@@ -145,6 +145,10 @@
   margin: 0;
 }
 
+.pilar-donde {
+  margin-bottom: -8px;
+}
+
 .pilar-titulo {
   font-weight: 700;
 }
@@ -280,6 +284,10 @@
   color: #cfc9bb;
 }
 
+.form-rutina-nota.pend {
+  display: none;
+}
+
 .form-rutina .estado {
   margin: 0;
   color: var(--hueso);
@@ -294,64 +302,134 @@
   font-size: 14px;
 }
 
-.camino-pasos {
+.app-muestra {
+  margin-top: 40px;
+}
+
+.app-muestra-titulo {
+  margin: 0 0 16px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.app-pantallas {
   display: flex;
-  flex-direction: column;
+  gap: 16px;
+  margin: 0 -20px;
+  padding: 0 20px 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+
+.app-pantallas::-webkit-scrollbar {
+  display: none;
+}
+
+.app-pantalla {
+  flex: 0 0 62%;
+  max-width: 250px;
+  scroll-snap-align: start;
+}
+
+.app-marco {
+  padding-top: 14px;
+  overflow: hidden;
+  border: 3px solid var(--tinta);
+  border-radius: 26px;
+  background: var(--hueso);
+}
+
+.app-marco img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.app-pantalla p {
+  margin: 10px 0 0;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.app-muestra-desliza {
+  margin: 12px 0 0;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.planes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.camino-paso {
-  display: grid;
-  grid-template-columns: 18px 1fr;
-  column-gap: 14px;
-  grid-template-rows: auto 1fr;
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--hueso);
 }
 
-.camino-punto {
-  width: 18px;
-  height: 18px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: var(--lima);
-  grid-row: 1;
+.plan-destacado {
+  border-color: var(--tinta);
+  background: #fff;
 }
 
-.camino-paso-tinta .camino-punto {
-  background: var(--tinta);
-}
-
-.camino-paso:not(:last-child) .camino-punto {
-  box-shadow: 0 0 0 0 var(--lima);
-}
-
-.camino-paso:not(:last-child)::before {
-  content: "";
-  grid-column: 1;
-  grid-row: 2;
-  width: 6px;
-  margin: 0 auto;
-  background: var(--lima);
-  min-height: 22px;
-}
-
-.camino-paso h3 {
+.plan-nombre {
   margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.plan-precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.plan-cifra {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 800;
-  font-size: 30px;
+  font-size: 44px;
   line-height: 0.95;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.camino-paso p {
-  grid-column: 2;
-  margin: 0 0 28px;
+.plan-periodo {
+  color: var(--gris);
+  font-weight: 700;
+  font-size: 16px;
 }
 
-.camino-paso:last-child p {
-  margin-bottom: 0;
+.plan-texto {
+  margin: 0;
+  font-size: 16px;
+}
+
+.plan-boton {
+  margin-top: auto;
+}
+
+.planes-nota {
+  margin: 16px 0 0;
+  color: var(--gris);
+  font-size: 15px;
 }
 
 .testimonio-tarjeta {
@@ -574,48 +652,6 @@
     font-weight: 700;
   }
 
-  .camino-pasos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    position: relative;
-  }
-
-  .camino-pasos::before {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: calc(33.333% - 12px);
-    top: 9px;
-    height: 6px;
-    background: var(--lima);
-  }
-
-  .camino-paso {
-    display: block;
-    position: relative;
-  }
-
-  .camino-paso::before {
-    content: none;
-  }
-
-  .camino-punto {
-    display: block;
-    width: 24px;
-    height: 24px;
-    margin-top: 0;
-  }
-
-  .camino-paso h3 {
-    margin-top: 16px;
-    font-size: 38px;
-  }
-
-  .camino-paso p {
-    margin: 0;
-  }
-
   .testimonios-pista {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -642,6 +678,49 @@
   .testimonios-aviso-movil,
   .carrusel-controles {
     display: none;
+  }
+
+  .app-muestra {
+    margin-top: 56px;
+  }
+
+  .app-muestra-titulo {
+    font-size: 40px;
+  }
+
+  .app-pantallas {
+    justify-content: flex-start;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .app-pantalla {
+    flex: 0 1 250px;
+  }
+
+  .planes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .plan {
+    padding: 24px;
+  }
+
+  .plan-precio {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plan-cifra {
+    font-size: 40px;
+  }
+
+  .plan-boton {
+    padding: 0 12px;
+    font-size: 17px;
   }
 
   .testimonios-aviso-escritorio {
@@ -1565,6 +1644,10 @@
   gap: 8px;
 }
 
+.coaching-datos-uno {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .coaching-dato {
   margin: 0;
 }
@@ -1575,19 +1658,13 @@
   font-size: 14px;
 }
 
-.coaching-cifra {
+.coaching-dato .coaching-cifra {
+  margin: 4px 0;
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 800;
   font-size: 34px;
   line-height: 0.95;
   text-transform: uppercase;
-  color: var(--hueso);
-}
-
-.coaching-cifra.marca-pendiente {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 34px;
-  font-weight: 800;
   color: var(--hueso);
 }
 
@@ -1623,6 +1700,11 @@
   margin: 0;
   font-weight: 700;
   font-size: 20px;
+}
+
+.yohan-red {
+  margin: -8px 0 0;
+  font-weight: 700;
 }
 
 .yohan-creditos {
@@ -1845,8 +1927,8 @@
     border-radius: 18px;
   }
 
-  .coaching-cifra {
-    font-size: 40px;
+  .coaching-dato .coaching-cifra {
+    font-size: 48px;
   }
 
   .yohan-interior {
