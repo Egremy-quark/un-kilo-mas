@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { sitio } from '../config/sitio';
+import { TOTAL_PASOS } from '../lib/cuestionario';
 import { urlInstagram, urlTikTok } from '../lib/marca';
 import { datoListo } from '../lib/pendiente';
 import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
@@ -19,7 +20,8 @@ const mismoUsuario = tiktok === sitio.yohan.instagram.replace(/^@/, '');
         Empieza gratis en tu casa, a tu ritmo y sin que nadie te vea. Después, en el gym, con un plan.
       </p>
       <div class="hero-acciones">
-        <a class="boton boton-ancho" href="#rutina">Empieza gratis</a>
+        <a class="boton boton-ancho" href="#empieza">Empieza gratis</a>
+        <p class="hero-nota">{TOTAL_PASOS - 1} preguntas y tu correo · {sitio.planes.prueba.dias} días gratis en la app</p>
         <a class="hero-enlace" href="#coaching">Entrena con Yohan</a>
       </div>
     </div>

@@ -148,7 +148,7 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Yohan');
     // Sin WhatsApp del coaching no hay formulario que no lleve a nada: va la prueba gratis.
     await expect(page.locator('#filtro')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Empieza con la prueba gratis' })).toHaveAttribute('href', '/#rutina');
+    await expect(page.getByRole('link', { name: 'Empieza con la prueba gratis' })).toHaveAttribute('href', '/#empieza');
     await expect(page.getByRole('link', { name: /TikTok de Yohan/ })).toBeVisible();
     await cargarTodo(page);
     await page.screenshot({ path: `capturas/coaching-${vista.nombre}.png`, fullPage: true });

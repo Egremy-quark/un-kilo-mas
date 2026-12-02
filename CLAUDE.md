@@ -54,6 +54,16 @@ Tarea L2 hecha (cuestionario antes de crear la cuenta), **sin publicar**:
 - **Base de datos:** la migración `20261202220254_leads_cuestionario` (repo de la app) ya está aplicada en Supabase: `leads` tiene `objetivo`, `experiencia`, `lugar` y `whatsapp` con sus `check`. Probado el 2 dic 2026 con la clave pública y sin crear cuenta: el insert con respuestas entra, un valor fuera de lista se rechaza y el anónimo no puede leer. Quedó una fila de prueba con el correo `prueba-l2-landing@example.com`.
 - El disparador de la plataforma ya inserta un lead sin respuestas al crear el usuario, así que cada registro deja dos filas en `leads`. Pendiente decidir si se deja así.
 
+Revisión de diseño hecha (rama `diseno-landing`), **sin publicar**:
+
+- Los botones «Empieza gratis» llevan a `#empieza`, un ancla dentro de la tarjeta del cuestionario (`FormularioRutina.astro`). `#rutina` sigue siendo la sección completa y solo lo usa el menú de escritorio.
+- Bajo el botón del hero va «3 preguntas y tu correo · 30 días gratis en la app» (sale de `TOTAL_PASOS` y `sitio.planes.prueba.dias`).
+- Las calculadoras bajaron: ahora van después de «Quién es Yohan». En celular «Un camino, tres pasos» es compacto y «Quién es Yohan» pone el título antes de la foto.
+- El resaltado lima de los títulos se pinta detrás del texto (`isolation` + `z-index: -1`) para no tapar el renglón de arriba. Los ajustes están al final de `secciones.css`, bajo «Revisión de diseño».
+- `/coaching`: botón «Empieza gratis» y «Ver precio» arriba, párrafos de la historia separados y fotos «Al inicio / Hoy» cuadradas.
+- Pendiente: «Aprende con Papoi y Youssef» sigue sin enlace (falta saber dónde se publican esos vídeos) y la comparativa en celular no trae la fila «Técnica» que sí sale en escritorio.
+- Capturas de antes y después en `capturas/diseno-antes/` y `capturas/diseno-despues/` (locales, fuera de git).
+
 El formulario **todavía no envía**: con el registro apagado, los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Solo envía cuando se cumplen las tres:
 1. `correo.activo = true` (hoy `false`),
 2. el aviso de privacidad no tiene `[POR DEFINIR]` (hoy está todo pendiente),

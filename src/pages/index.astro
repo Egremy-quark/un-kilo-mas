@@ -38,6 +38,13 @@ const mostrarComida = !esPendiente(sitio.calculadoras.proteina.comidaMexicana);
   <TresPasos />
   <RamaRutina />
 
+  {sitio.nutricion.activo && <RamaNutricion />}
+
+  <Comparativa />
+  <Planes />
+  <CoachingBloque />
+  <QuienEsYohan />
+
   <section id="calculadoras" class="banda banda-blanco calculadora" aria-label="Calculadoras">
     <div class="columna">
       <div id="1rm" class="destino"></div>
@@ -205,12 +212,6 @@ const mostrarComida = !esPendiente(sitio.calculadoras.proteina.comidaMexicana);
     </script>
   </section>
 
-  {sitio.nutricion.activo && <RamaNutricion />}
-
-  <Comparativa />
-  <Planes />
-  <CoachingBloque />
-  <QuienEsYohan />
   <Videos />
   <Preguntas />
   <AvisoMedico />
