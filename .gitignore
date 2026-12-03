@@ -35,3 +35,6 @@ capturas/
 # jetbrains setting folder
 .idea/
 .vercel
+
+# Material de trabajo para Hallmark (no se sube)
+material-hallmark/
