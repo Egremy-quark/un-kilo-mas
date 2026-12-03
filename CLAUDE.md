@@ -34,6 +34,7 @@ npm run capturas   # build + playwright
 - `src/lib/cuenta.ts`: crea la cuenta de prueba con `signInWithOtp` (enlace mágico). No manda rol ni plan; la plataforma los asigna.
 - `src/lib/captcha.ts`: Cloudflare Turnstile del formulario (script, widget, mensajes). Apagado; ver «Captcha (Turnstile)».
 - `src/lib/calculos.ts`: fórmulas de las calculadoras (con pruebas).
+- `.vercelignore`: hace que Vercel no lea `.gitignore`; lo que no deba subirse va también ahí.
 - `boceto/`: diseño aprobado. `capturas/`: las de la raíz ya están en git (salida de Playwright, 14 y 15 nov). `antes/`, `despues/` y las copias del boceto se quedan en la máquina: la carpeta está en `.gitignore` para no subir más. `antes/` y `despues/` no se regeneran con `npm run capturas`.
 
 ## Estado (3 dic 2026)
@@ -82,8 +83,9 @@ b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos po
 
 También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 
-## Rediseño (rama `rediseno-hallmark`, sin publicar)
+## Rediseño (publicado el 3 dic 2026)
 
+- Publicado en https://www.unkilomas.com desde `main`, commit `a146c60`, con el OK de Alfredo. El registro sigue cerrado.
 - Estilo de cartel: portada lima con Yohan (`src/assets/yohan-gym.jpg`, recorte de `yohan-hoy.jpg`), títulos de un solo color (ya sin palabra resaltada), esquinas rectas, sin tarjetas. Los textos, enlaces y formularios no cambiaron.
 - Colores, letras y espacios son tokens en `:root` de `global.css`. Botón principal: tinta sobre claro, lima sobre oscuro. Los estilos de «Revisión de diseño» y D2 de arriba ya no aplican.
 - Se quitó el CSS de componentes que ninguna página usa (Router, Quiénes somos, Guía, Fuentes); sus `.astro` siguen ahí sin estilos.
