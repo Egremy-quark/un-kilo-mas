@@ -471,6 +471,17 @@
   font-size: 14px;
 }
 
+/*
+ * Turnstile (solo con el captcha encendido). Reserva el alto del widget para que la tarjeta no brinque.
+ * El widget flexible pide 300 px y la tarjeta deja 288 (a 390 px y también en escritorio): se toma lo
+ * que falta (hasta 304) del relleno de la tarjeta, mitad por lado y máximo 16 px por lado. Si aun así
+ * no llega a 300 (celulares de 360), captcha.ts pide el widget compacto.
+ */
+.form-rutina .captcha {
+  min-height: 65px;
+  margin-inline: calc(-0.5 * clamp(0px, 304px - 100%, 32px));
+}
+
 .app-muestra {
   margin-top: 8px;
 }

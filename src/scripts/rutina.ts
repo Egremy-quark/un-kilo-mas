@@ -11,7 +11,7 @@ import {
   type ClavePregunta,
   type EstadoCuestionario,
 } from '../lib/cuestionario';
-import { sitio } from '../config/sitio';
+import { crearControlCaptcha, mensajeCaptcha, type ControlCaptcha, type Turnstile } from '../lib/captcha';
 import { medir } from '../lib/medicion';
 
 /** Lo que ve quien termina el cuestionario mientras el registro sigue apagado (ver CLAUDE.md, «Estado»). */
@@ -30,6 +30,7 @@ export function iniciarRutina(): void {
   const enviar = document.querySelector<HTMLButtonElement>('#paso-enviar');
   let estado: EstadoCuestionario = estadoInicial();
   let enviando = false;
+  const captcha = prepararCaptcha();
 
   function avisar(mensaje: string, error: boolean): void {
     estadoNodo!.classList.toggle('estado-error', error);
@@ -51,6 +52,8 @@ export function iniciarRutina(): void {
     if (relleno) relleno.style.width = `${porcentajeAvance(estado.paso)}%`;
     if (texto) texto.textContent = textoAvance(estado.paso);
     if (botonAtras) botonAtras.hidden = !hayAtras(estado);
+    // El widget se pinta al llegar al paso del correo, ya visible, para que tome bien el ancho.
+    if (estado.paso === pasos.length) captcha?.mostrar();
   }
 
   form.addEventListener('click', (evento) => {
@@ -104,9 +107,13 @@ export function iniciarRutina(): void {
       return;
     }
 
-    const captchaToken = sitio.captcha.activo
-      ? document.querySelector<HTMLInputElement>('[name="captchaToken"]')?.value
-      : undefined;
+    // Sin token de Turnstile (cargando, falló o caducó) no se envía, y se dice por qué.
+    const faltaCaptcha = captcha ? mensajeCaptcha(captcha.control.estado()) : null;
+    if (faltaCaptcha) {
+      avisar(faltaCaptcha, true);
+      return;
+    }
+    const captchaToken = captcha?.control.token();
 
     enviando = true;
     if (enviar) {
@@ -123,6 +130,8 @@ export function iniciarRutina(): void {
       whatsapp: whatsapp?.value ?? '',
     }).then((respuesta) => {
       enviando = false;
+      // Cada token sirve una sola vez: salga bien o mal, se pide otro.
+      captcha?.control.reiniciar();
       avisar(respuesta.mensaje, !respuesta.ok);
       if (respuesta.ok) {
         // Listo: la tarjeta se queda solo con el mensaje final.
@@ -138,4 +147,28 @@ export function iniciarRutina(): void {
   });
 
   pintar(false);
+}
+
+/** Solo existe si el HTML trae el widget, es decir, si `captchaListo()` era true al compilar. */
+function prepararCaptcha(): { control: ControlCaptcha; mostrar: () => void } | null {
+  const contenedor = document.getElementById('captcha-widget');
+  const campo = document.querySelector<HTMLInputElement>('[name="captchaToken"]');
+  const script = document.getElementById('captcha-script');
+  if (!contenedor || !campo) return null;
+  const control = crearControlCaptcha({ siteKey: contenedor.dataset.sitekey ?? '', contenedor, campo });
+  const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
+  let pedido = false;
+  return {
+    control,
+    mostrar() {
+      if (pedido) return;
+      pedido = true;
+      if (turnstile() || !script) {
+        control.montar(turnstile());
+        return;
+      }
+      script.addEventListener('load', () => control.montar(turnstile()), { once: true });
+      script.addEventListener('error', () => control.fallar(), { once: true });
+    },
+  };
 }

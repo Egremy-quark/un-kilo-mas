@@ -1,4 +1,5 @@
-import { sitio } from '../config/sitio';
+import { captchaListo, sitio } from '../config/sitio';
+import { MENSAJE_CAPTCHA_ESPERA } from './captcha';
 import { filaLead, limpiarWhatsApp, pasoPendiente, type Respuestas } from './cuestionario';
 import { leerOrigen } from './origen';
 import { supabaseNavegador, supabaseNavegadorListo } from './supabase-cliente';
@@ -59,6 +60,11 @@ export async function crearCuentaPrueba(opciones: {
   if (!supabaseNavegadorListo()) {
     return { ok: false, mensaje: MENSAJE_ERROR };
   }
+  // Con captcha encendido, Supabase rechaza el registro sin token: ni se intenta.
+  const captchaToken = captchaListo() ? (opciones.captchaToken ?? '').trim() : '';
+  if (captchaListo() && !captchaToken) {
+    return { ok: false, mensaje: MENSAJE_CAPTCHA_ESPERA };
+  }
 
   const utm = leerOrigen();
   if (opciones.respuestas) {
@@ -76,9 +82,7 @@ export async function crearCuentaPrueba(opciones: {
   if (utm.utm_content) data.utm_content = utm.utm_content;
 
   const destino = `${sitio.urlPlataforma.replace(/\/$/, '')}/bienvenida`;
-  const extra = sitio.captcha.activo && opciones.captchaToken
-    ? { captchaToken: opciones.captchaToken }
-    : {};
+  const extra = captchaToken ? { captchaToken } : {};
 
   const { error } = await supabaseNavegador().auth.signInWithOtp({
     email: correo,

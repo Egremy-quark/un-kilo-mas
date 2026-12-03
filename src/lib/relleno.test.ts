@@ -157,6 +157,17 @@ describe('HTML del build', () => {
     }
   });
 
+  it('con el captcha apagado no hay script ni widget de Turnstile en ninguna página', async () => {
+    const { captchaListo } = await import('../config/sitio');
+    if (captchaListo()) return;
+    for (const pagina of paginas) {
+      const html = readFileSync(pagina, 'utf8');
+      expect(html).not.toContain('challenges.cloudflare.com');
+      expect(html).not.toContain('captcha-widget');
+      expect(html).not.toContain('captchaToken');
+    }
+  });
+
   it('no contiene textos de relleno', () => {
     const hallazgos = paginas.flatMap((pagina) => {
       const html = readFileSync(pagina, 'utf8');

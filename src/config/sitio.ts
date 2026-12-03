@@ -91,8 +91,10 @@ export interface Sitio {
     secciones: SeccionPrivacidad[];
   };
   captcha: {
-    /** Cloudflare Turnstile. Si es true, signInWithOtp manda captchaToken. */
+    /** Cloudflare Turnstile. Solo cuenta si además hay `siteKey`: ver `captchaListo()`. */
     activo: boolean;
+    /** Clave PÚBLICA del sitio en Turnstile. La secreta nunca va aquí: se pone en Supabase. */
+    siteKey: string;
   };
 }
 
@@ -284,6 +286,7 @@ export const sitio: Sitio = {
   },
   captcha: {
     activo: false,
+    siteKey: '[POR DEFINIR]',
   },
 };
 
@@ -312,6 +315,12 @@ export function urlPlataformaLista(): boolean {
 /** El formulario envía solo con interruptor, aviso listo y URL de la plataforma. */
 export function capturaCorreoVisible(): boolean {
   return sitio.correo.activo && avisoPrivacidadListo() && urlPlataformaLista();
+}
+
+/** Con esto en true se carga Turnstile, se muestra el widget y signInWithOtp manda captchaToken. */
+export function captchaListo(captcha: Sitio['captcha'] = sitio.captcha): boolean {
+  const clave = captcha.siteKey.trim();
+  return captcha.activo && clave.length > 0 && !clave.includes('[POR DEFINIR]');
 }
 
 export function testimoniosAutorizados(): Testimonio[] {

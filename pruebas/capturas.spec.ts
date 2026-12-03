@@ -241,6 +241,23 @@ test('formulario y cabecera a 390 y 1440', async ({ page }) => {
     await expect(form.getByLabel(/WhatsApp/)).toBeVisible();
     await expect(form.getByText('Para avisarte de tu rutina.')).toBeVisible();
     await sinDesborde();
+    // Captcha apagado: ni script ni widget.
+    await expect(page.locator('script[src*="challenges.cloudflare.com"]')).toHaveCount(0);
+    await expect(page.locator('#captcha-widget')).toHaveCount(0);
+    // El hueco del widget (.captcha) da los 300 px del tamaño flexible sin salirse de la tarjeta.
+    const hueco = await page.evaluate(() => {
+      const boton = document.getElementById('paso-enviar')!;
+      const prueba = document.createElement('div');
+      prueba.className = 'captcha';
+      boton.before(prueba);
+      const caja = prueba.getBoundingClientRect();
+      const tarjeta = document.getElementById('form-correo')!.getBoundingClientRect();
+      prueba.remove();
+      return { ancho: caja.width, dentro: caja.left >= tarjeta.left && caja.right <= tarjeta.right };
+    });
+    expect(hueco.ancho).toBeGreaterThanOrEqual(300);
+    expect(hueco.dentro).toBe(true);
+    await sinDesborde();
     await form.screenshot({ path: `capturas/formulario-paso-4-${vista.nombre}.png` });
 
     // Validaciones del último paso.

@@ -1,9 +1,14 @@
 ---
-import { capturaCorreoVisible } from '../config/sitio';
+import { capturaCorreoVisible, sitio } from '../config/sitio';
+import { urlScriptCaptcha } from '../lib/captcha';
 import { PREGUNTAS, TOTAL_PASOS, porcentajeAvance, textoAvance } from '../lib/cuestionario';
 
 const activo = capturaCorreoVisible();
+// Turnstile: null mientras el captcha no esté listo; entonces no hay ni script ni widget.
+const scriptCaptcha = urlScriptCaptcha();
 ---
+
+{scriptCaptcha && <script id="captcha-script" src={scriptCaptcha} async defer />}
 
 <form
   id="form-correo"
@@ -89,6 +94,14 @@ const activo = capturaCorreoVisible();
           Acepto el <a href="/privacidad">aviso de privacidad</a>.
         </span>
       </label>
+      {
+        scriptCaptcha && (
+          <div class="captcha">
+            <div id="captcha-widget" data-sitekey={sitio.captcha.siteKey.trim()} />
+            <input type="hidden" name="captchaToken" id="captcha-token" value="" />
+          </div>
+        )
+      }
       <button class="boton boton-ancho" type="submit" id="paso-enviar">Empieza gratis</button>
       <p class="form-rutina-nota">Te mandamos un enlace a tu correo para entrar. Sin tarjeta.</p>
     </fieldset>

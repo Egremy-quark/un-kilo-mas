@@ -32,6 +32,7 @@ npm run capturas   # build + playwright
 - `src/pages/`: `index.astro` (portada, calculadoras 1RM / proteína / calorías), `coaching.astro`, `privacidad.astro`.
 - `src/components/`: secciones de la portada (Hero, TresPasos, Testimonios, RamaRutina con AppMuestra, Comparativa, Planes, CoachingBloque, QuienEsYohan, Preguntas, FormularioRutina…).
 - `src/lib/cuenta.ts`: crea la cuenta de prueba con `signInWithOtp` (enlace mágico). No manda rol ni plan; la plataforma los asigna.
+- `src/lib/captcha.ts`: Cloudflare Turnstile del formulario (script, widget, mensajes). Apagado; ver «Captcha (Turnstile)».
 - `src/lib/calculos.ts`: fórmulas de las calculadoras (con pruebas).
 - `boceto/`: diseño aprobado. `capturas/`: las de la raíz ya están en git (salida de Playwright, 14 y 15 nov). `antes/`, `despues/` y las copias del boceto se quedan en la máquina: la carpeta está en `.gitignore` para no subir más. `antes/` y `despues/` no se regeneran con `npm run capturas`.
 
@@ -77,7 +78,21 @@ El formulario **todavía no envía**: los pasos funcionan y al final dice «El r
 a. el **domicilio del responsable** en la sección «Responsable» del aviso (hoy `[POR DEFINIR]`),
 b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos por Resend.
 
-También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados. Los dominios `www.unkilomas.com` y `app.unkilomas.com` aún hay que apuntarlos en Vercel.
+También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados. Los dominios `www.unkilomas.com` y `app.unkilomas.com` aún hay que apuntarlos en Vercel.
+
+## Captcha (Turnstile)
+
+Tarea L4 hecha, **apagado y sin publicar**. Con `captchaListo()` en `false` (hoy) no hay script ni widget y el formulario se comporta igual que antes; `relleno.test.ts` lo revisa en el HTML.
+
+Cómo se enciende, en este orden:
+
+a. **Antes, en Supabase:** activar el CAPTCHA (Authentication → Attack Protection, proveedor Turnstile) con la **Secret Key**. Las dos cosas van juntas: si la landing manda token y Supabase no lo espera, lo rechaza; y si Supabase lo exige y la landing no lo manda, rechaza todos los registros. **Ojo:** ese CAPTCHA aplica a todo el inicio de sesión del proyecto, y la app (`/entrar`, `/recuperar`) hoy no manda token: hay que ponerle Turnstile a la app antes, o su login deja de funcionar.
+b. `sitio.captcha.siteKey`: la clave **pública** del sitio en Turnstile (la secreta nunca va en este repo). En Cloudflare, el widget debe permitir el dominio `www.unkilomas.com`.
+c. `sitio.captcha.activo = true`.
+
+Qué pasa encendido: `FormularioRutina.astro` carga `https://challenges.cloudflare.com/turnstile/v0/api.js` (async, defer, solo en la portada) y el widget sale en el paso del correo, en español, tema oscuro y tamaño flexible (compacto si la tarjeta no da 300 px). El token va al campo oculto `captchaToken` y de ahí a `signInWithOtp`. Sin token (cargando, falló o caducó) el botón no envía y dice por qué; después de cada intento el widget se reinicia. Las claves de prueba de Turnstile solo se usan en `captcha.test.ts`. Probado el 3 dic 2026 con la clave de prueba en una compilación temporal: el widget cabe a 375, 390 y 1440 px.
+
+Al encenderlo, agregar Cloudflare a «Con quién se comparten» del aviso de privacidad.
 
 `supabase/migrations/20261114180000_app_trackeo.sql` es el trackeo viejo, ya reemplazado por el esquema de la plataforma. No aplicarlo.
 
