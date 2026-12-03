@@ -8,7 +8,7 @@ Sitio público de la marca de fitness de Alfredo (tecnología, vídeos) y Yohan 
 Marketing, calculadoras y el formulario que crea la **cuenta de prueba gratis** en la plataforma.
 La app con login es otro repo: `~/Desktop/unKiloMasAPP` (Next.js). Comparten el mismo Supabase y **ese repo es el dueño del esquema**: no crear tablas ni migraciones desde aquí.
 
-- Producción: https://un-kilo-mas.vercel.app (proyecto Vercel `un-kilo-mas`, scope `egremyquarks-projects`). El dominio definitivo es `www.unkilomas.com` (unkilomas.com redirige a www) y la app irá en `https://app.unkilomas.com`.
+- Producción: https://www.unkilomas.com (proyecto Vercel `un-kilo-mas`, scope `egremyquarks-projects`; unkilomas.com redirige a www con 308 y `un-kilo-mas.vercel.app` sigue apuntando al mismo sitio). La app vive en https://app.unkilomas.com (proyecto `un-kilo-mas-app`).
 - GitHub: `Egremy-quark/un-kilo-mas`. **GitHub no publica solo**; se publica con `npx vercel --prod --yes --scope egremyquarks-projects`.
 - Supabase: proyecto `irclzeegviwleaxpjeay`. **Es la base de PRUEBAS** aunque en Supabase se llame «Egremy-quark's Project» (se decidió no renombrarlo). Todavía no existe la base de producción.
 
@@ -37,6 +37,8 @@ npm run capturas   # build + playwright
 - `boceto/`: diseño aprobado. `capturas/`: las de la raíz ya están en git (salida de Playwright, 14 y 15 nov). `antes/`, `despues/` y las copias del boceto se quedan en la máquina: la carpeta está en `.gitignore` para no subir más. `antes/` y `despues/` no se regeneran con `npm run capturas`.
 
 ## Estado (3 dic 2026)
+
+**Publicado en https://www.unkilomas.com el 3 dic 2026** (tarea P1, desde `main`, commit `cad3b93`: L1, L2, revisión de diseño, L3 y L4), **con el registro cerrado**: el cuestionario llega al final y dice «El registro abre muy pronto.» sin enviar nada. Sigue cerrado por dos cosas: el domicilio del responsable en el aviso de privacidad y `correo.activo` (ver «Tarea L3»). Revisado en vivo a 390 y 1280 px: portada, `/coaching`, `/privacidad`, «Empieza gratis», cuestionario, «Entrar» → `app.unkilomas.com/entrar` y `unkilomas.com/?utm_source=tiktok`. Los «sin publicar» de abajo son de cuando se hizo cada tarea; lo que venga después de este commit vuelve a necesitar el OK de Alfredo para publicarse.
 
 Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publicar**:
 
@@ -78,7 +80,7 @@ El formulario **todavía no envía**: los pasos funcionan y al final dice «El r
 a. el **domicilio del responsable** en la sección «Responsable» del aviso (hoy `[POR DEFINIR]`),
 b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos por Resend.
 
-También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados. Los dominios `www.unkilomas.com` y `app.unkilomas.com` aún hay que apuntarlos en Vercel.
+También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 
 ## Captcha (Turnstile)
 
