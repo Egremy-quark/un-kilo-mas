@@ -24,17 +24,17 @@ const pilares = [
 
 <section class="banda banda-hueso" id="que-es" aria-labelledby="que-es-titulo">
   <div class="columna">
-    <h2 id="que-es-titulo">Un camino, <em>tres pasos</em></h2>
+    <h2 id="que-es-titulo">Un camino, tres pasos</h2>
     <ol class="pilares">
       {
         pilares.map((pilar) => (
-          <li class="card pilar">
+          <li class="pilar">
             <span class="pilar-numero" aria-hidden="true">
               {pilar.numero}
             </span>
-            <p class="kicker pilar-donde">{pilar.donde}</p>
             <p class="pilar-titulo">{pilar.titulo}</p>
             <p class="pilar-texto">{pilar.texto}</p>
+            <p class="pilar-donde">{pilar.donde}</p>
           </li>
         ))
       }

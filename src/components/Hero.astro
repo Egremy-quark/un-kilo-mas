@@ -4,7 +4,7 @@ import { sitio } from '../config/sitio';
 import { TOTAL_PASOS } from '../lib/cuestionario';
 import { urlInstagram, urlTikTok } from '../lib/marca';
 import { datoListo } from '../lib/pendiente';
-import yohanHoy from '../assets/testimonios/yohan-hoy.jpg';
+import yohanGym from '../assets/yohan-gym.jpg';
 
 const instagram = urlInstagram(sitio.yohan.instagram);
 const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
@@ -15,7 +15,7 @@ const mismoUsuario = tiktok === sitio.yohan.instagram.replace(/^@/, '');
 <section class="hero" aria-labelledby="hero-titulo">
   <div class="columna hero-interior">
     <div class="hero-texto">
-      <h1 id="hero-titulo">Llega al gym <em>sabiendo qué hacer</em></h1>
+      <h1 id="hero-titulo">Llega al gym sabiendo qué hacer</h1>
       <p class="hero-frase">
         Empieza gratis en tu casa, a tu ritmo y sin que nadie te vea. Después, en el gym, con un plan.
       </p>
@@ -27,12 +27,14 @@ const mismoUsuario = tiktok === sitio.yohan.instagram.replace(/^@/, '');
     </div>
     <aside class="hero-sello" aria-label="Credenciales de Yohan">
       <Image
-        src={yohanHoy}
+        src={yohanGym}
         alt="Yohan, entrenador"
-        width={640}
-        height={800}
+        width={262}
+        height={490}
         format="webp"
+        quality={90}
         loading="eager"
+        fetchpriority="high"
       />
       <p>
         <b>{certificado ? 'Con Yohan, entrenador certificado' : 'Con Yohan, entrenador'}</b>

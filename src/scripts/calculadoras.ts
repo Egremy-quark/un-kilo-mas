@@ -188,7 +188,6 @@ function fallo(id: IdCalculadora, mensaje: string): void {
   vacio.textContent = mensaje;
   tomar('resultado-lleno').hidden = true;
   tomar('acciones-resultado').hidden = true;
-  pintarSiguiente1rm(id, false);
 }
 
 function detalleVacio(): ResultadoGuardado['detalle'] {

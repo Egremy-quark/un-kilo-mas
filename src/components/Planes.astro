@@ -46,11 +46,11 @@ const planes: Plan[] = [
 
 <section class="banda banda-blanco" id="planes" aria-labelledby="planes-titulo">
   <div class="columna">
-    <h2 id="planes-titulo">Planes y <em>precios</em></h2>
+    <h2 id="planes-titulo">Planes y precios</h2>
     <ul class="planes">
       {
         planes.map((plan) => (
-          <li class:list={['card', 'plan', { 'plan-destacado': plan.destacado }]}>
+          <li class:list={['plan', { 'plan-destacado': plan.destacado }]}>
             <h3 class="plan-nombre">{plan.nombre}</h3>
             <p class="plan-precio">
               <span class="plan-cifra">{plan.precio}</span>

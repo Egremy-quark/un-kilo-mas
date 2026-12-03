@@ -82,6 +82,13 @@ b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos po
 
 También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 
+## Rediseño (rama `rediseno-hallmark`, sin publicar)
+
+- Estilo de cartel: portada lima con Yohan (`src/assets/yohan-gym.jpg`, recorte de `yohan-hoy.jpg`), títulos de un solo color (ya sin palabra resaltada), esquinas rectas, sin tarjetas. Los textos, enlaces y formularios no cambiaron.
+- Colores, letras y espacios son tokens en `:root` de `global.css`. Botón principal: tinta sobre claro, lima sobre oscuro. Los estilos de «Revisión de diseño» y D2 de arriba ya no aplican.
+- Se quitó el CSS de componentes que ninguna página usa (Router, Quiénes somos, Guía, Fuentes); sus `.astro` siguen ahí sin estilos.
+- `calculadoras.ts` llamaba a `pintarSiguiente1rm`, que no existía, al fallar un cálculo. Se quitó la llamada.
+
 ## Captcha (Turnstile)
 
 Tarea L4 hecha, **apagado y sin publicar**. Con `captchaListo()` en `false` (hoy) no hay script ni widget y el formulario se comporta igual que antes; `relleno.test.ts` lo revisa en el HTML.

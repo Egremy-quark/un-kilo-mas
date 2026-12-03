@@ -35,20 +35,20 @@ const nombresRestantes = lista
     <section class="banda banda-blanco" id="casos" data-carrusel-raiz aria-labelledby="casos-titulo">
       <div class="columna">
         <h2 id="casos-titulo">
-          Gente ocupada, <em>años de constancia</em>
+          Gente ocupada, años de constancia
         </h2>
         <div class="carrusel-pista testimonios-pista">
           {lista.map((item, indice) => {
             const foto = fotoDe(item.foto);
             return (
-              <article class:list={['card', 'carrusel-tarjeta', 'testimonio-tarjeta', { 'es-activa': indice === 0 }]}>
+              <article class:list={['carrusel-tarjeta', 'testimonio-tarjeta', { 'es-activa': indice === 0 }]}>
                 <div class="testimonio-foto">
                   {foto ? (
                     <Image
                       src={foto}
                       alt={altDe(item)}
-                      width={800}
-                      height={500}
+                      width={foto.width}
+                      height={foto.height}
                       format="webp"
                       loading="lazy"
                     />

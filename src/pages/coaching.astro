@@ -36,7 +36,7 @@ const historia = sitio.yohan.historia;
     <Sello />
 
     <div class="bloque">
-      <h1>Entrena con <em>Yohan</em></h1>
+      <h1>Entrena con Yohan</h1>
       <p class="bajada">Para gente con poco tiempo que quiere entrenar con estructura.</p>
       <p class="coaching-arriba">
         <a class="boton" href="/#empieza">Empieza gratis</a>
@@ -54,8 +54,8 @@ const historia = sitio.yohan.historia;
               <Image
                 src={yohanAntes}
                 alt="Yohan al empezar a entrenar"
-                width={640}
-                height={800}
+                width={638}
+                height={624}
                 format="webp"
                 loading="lazy"
               />
@@ -65,8 +65,8 @@ const historia = sitio.yohan.historia;
               <Image
                 src={yohanHoy}
                 alt="Yohan hoy"
-                width={640}
-                height={800}
+                width={596}
+                height={582}
                 format="webp"
                 loading="lazy"
               />
@@ -81,7 +81,7 @@ const historia = sitio.yohan.historia;
     }
 
     <section class="bloque" id="programa" aria-labelledby="programa-titulo">
-      <h2 id="programa-titulo">El primer <em>mesociclo</em></h2>
+      <h2 id="programa-titulo">El primer mesociclo</h2>
       <GraficaMesociclo etiqueta="Mesociclo: las semanas suben y una semana es más suave." />
       <h3>Qué es un mesociclo</h3>
       <p>
@@ -92,8 +92,8 @@ const historia = sitio.yohan.historia;
         {
           FASES_PROGRAMA.map((fase) => (
             <li>
-              <p class="fase-nombre">{fase.nombre}</p>
               <h3>{fase.titulo}</h3>
+              <p class="fase-nombre">{fase.nombre}</p>
               <p class="fase-donde">{fase.donde}</p>
               <p>{fase.texto}</p>
             </li>

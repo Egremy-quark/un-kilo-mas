@@ -7,29 +7,28 @@ import { sitio } from '../config/sitio';
 <section class="banda banda-blanco" id="rutina" aria-labelledby="rutina-titulo">
   <div class="columna rutina-interior">
     <div class="rutina-texto">
-      <p class="kicker">La Rutina gratis</p>
-      <h2 id="rutina-titulo">Empieza en tu casa. <em>Llega al gym listo.</em></h2>
+      <h2 id="rutina-titulo">Empieza en tu casa. Llega al gym listo.</h2>
+      <p class="seccion-bajada">La Rutina gratis</p>
       <p>
         Muchos programas para principiantes asumen una base que la mayoría nunca tuvo. Yohan lo ve a
         diario, y además a mucha gente le da pena entrar al gym sin saber qué hacer. Por eso este
         camino empieza en casa.
       </p>
       <div class="rutina-fases">
-        <article class="card rutina-fase rutina-fase-01">
-          <p class="kicker">
+        <article class="rutina-fase">
+          <h3>Base articular</h3>
+          <p class="rutina-donde">
             <span class="solo-movil">RUTINA 01 · EN CASA, SIN EQUIPO</span>
             <span class="solo-escritorio">RUTINA 01 · EN CASA</span>
           </p>
-          <h3>Base articular</h3>
           <p>
             <span class="solo-movil">Movilidad y estabilidad para preparar tus articulaciones antes de cargar peso.</span>
             <span class="solo-escritorio">Movilidad y estabilidad antes de cargar peso.</span>
           </p>
         </article>
-        <span class="rutina-flecha" aria-hidden="true"></span>
-        <article class="card rutina-fase">
-          <p class="kicker">RUTINA 02 · EN EL GYM</p>
+        <article class="rutina-fase">
           <h3>{sitio.programa.rutina02Nombre}</h3>
+          <p class="rutina-donde">RUTINA 02 · EN EL GYM</p>
           <p>
             <span class="solo-movil">Los movimientos básicos y cómo progresar tus cargas.</span>
             <span class="solo-escritorio">Los básicos y cómo progresar tus cargas.</span>
@@ -41,8 +40,8 @@ import { sitio } from '../config/sitio';
         <b>Lo que Yohan ha visto:</b> quienes terminan este bloque llegan al gym sabiendo llenar su
         programa y progresar sus cargas, y con menos molestias.
       </p>
-      <AppMuestra />
     </div>
+    <AppMuestra />
     <FormularioRutina />
   </div>
 </section>
