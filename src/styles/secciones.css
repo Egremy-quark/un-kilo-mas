@@ -2270,6 +2270,20 @@ h2 em {
 }
 
 @media (max-width: 959px) {
+  /* /coaching: primero título y botones, después la tarjeta de Yohan. */
+  .coaching-cabeza {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .coaching-cabeza .bloque {
+    margin-top: 1.5rem;
+  }
+
+  .coaching-cabeza .sello {
+    margin-top: 1.75rem;
+  }
+
   .pilar {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr);

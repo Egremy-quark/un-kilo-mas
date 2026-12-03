@@ -61,7 +61,8 @@ Revisión de diseño hecha (rama `diseno-landing`), **sin publicar**:
 - Las calculadoras bajaron: ahora van después de «Quién es Yohan». En celular «Un camino, tres pasos» es compacto y «Quién es Yohan» pone el título antes de la foto.
 - El resaltado lima de los títulos se pinta detrás del texto (`isolation` + `z-index: -1`) para no tapar el renglón de arriba. Los ajustes están al final de `secciones.css`, bajo «Revisión de diseño».
 - `/coaching`: botón «Empieza gratis» y «Ver precio» arriba, párrafos de la historia separados y fotos «Al inicio / Hoy» cuadradas.
-- Pendiente: «Aprende con Papoi y Youssef» sigue sin enlace (falta saber dónde se publican esos vídeos) y la comparativa en celular no trae la fila «Técnica» que sí sale en escritorio.
+- Tarea D2: en `/coaching` a menos de 960 px van primero el título, la bajada y los botones, y después la tarjeta de Yohan (`.coaching-cabeza` invierte el orden solo en celular; escritorio queda igual). El paso 1 de «Un camino, tres pasos» dice «Desde cero, sin equipo y a tu ritmo. Aquí nadie da por hecho que ya sabes.» para no repetir a «La Rutina gratis». La comparativa usa una sola lista de 5 filas (`filas` en `Comparativa.astro`) en celular y escritorio, con «Técnica» incluida.
+- Pendiente: «Aprende con Papoi y Youssef» sigue sin enlace (falta saber dónde se publican esos vídeos).
 - Capturas de antes y después en `capturas/diseno-antes/` y `capturas/diseno-despues/` (locales, fuera de git).
 
 El formulario **todavía no envía**: con el registro apagado, los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Solo envía cuando se cumplen las tres:
