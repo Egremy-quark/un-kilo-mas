@@ -164,6 +164,24 @@ test('páginas y calculadoras con resultado', async ({ page }) => {
   }
 });
 
+/** Nada de la cabecera se sale de la pantalla ni se encima. */
+async function sinDesbordeCabecera(page: import('@playwright/test').Page): Promise<void> {
+  const problemas = await page.evaluate(() => {
+    const visibles = Array.from(document.querySelectorAll<HTMLElement>('.cabecera-interior > *, .cabecera-nav > a'))
+      .filter((nodo) => !nodo.classList.contains('cabecera-nav') && nodo.getClientRects().length > 0)
+      .map((nodo) => ({ texto: nodo.textContent?.trim() || nodo.className, caja: nodo.getBoundingClientRect() }));
+    const fuera = visibles.filter((v) => v.caja.left < 0 || v.caja.right > window.innerWidth + 0.5).map((v) => v.texto);
+    const encimados: string[] = [];
+    visibles.forEach((a, i) => {
+      visibles.slice(i + 1).forEach((b) => {
+        if (a.caja.left < b.caja.right - 0.5 && b.caja.left < a.caja.right - 0.5) encimados.push(`${a.texto} / ${b.texto}`);
+      });
+    });
+    return [...fuera, ...encimados];
+  });
+  expect(problemas, 'cabecera encimada o fuera de pantalla').toEqual([]);
+}
+
 const FINAL = 'Revisa tu correo: te mandamos el enlace para entrar.';
 const PRONTO = 'El registro abre muy pronto.';
 
@@ -175,8 +193,15 @@ test('formulario y cabecera a 390 y 1440', async ({ page }) => {
     await page.setViewportSize({ width: vista.width, height: vista.height });
     await page.goto('/');
     await listo(page);
-    await expect(page.getByRole('link', { name: 'Entrar', exact: true })).toHaveCount(0);
-    await page.locator('.cabecera').screenshot({ path: `capturas/cabecera-sin-entrar-${vista.nombre}.png` });
+    // «Entrar» lleva a la plataforma: en la cabecera desde 960 px y en el pie en celular.
+    const entrar = page.locator(vista.width >= 960 ? '.cabecera-entrar' : '.pie-entrar');
+    await expect(entrar).toBeVisible();
+    await expect(entrar).toHaveText('Entrar');
+    await expect(entrar).toHaveAttribute('href', 'https://app.unkilomas.com/entrar');
+    await expect(page.locator(vista.width >= 960 ? '.pie-entrar' : '.cabecera-entrar')).toBeHidden();
+    await sinDesbordeCabecera(page);
+    await page.locator('.cabecera').screenshot({ path: `capturas/cabecera-con-entrar-${vista.nombre}.png` });
+    await page.locator('.pie').screenshot({ path: `capturas/pie-con-entrar-${vista.nombre}.png` });
 
     // Cuestionario: una pregunta por pantalla, barra de avance y «Atrás».
     const form = page.locator('#form-correo');
@@ -251,21 +276,5 @@ test('formulario y cabecera a 390 y 1440', async ({ page }) => {
       }
     }, FINAL);
     await form.screenshot({ path: `capturas/formulario-exito-${vista.nombre}.png` });
-    await page.evaluate(() => {
-      const cabecera = document.querySelector('.cabecera-interior');
-      const pie = document.querySelector('.pie-nav');
-      const enlaceCabecera = document.createElement('a');
-      enlaceCabecera.className = 'cabecera-entrar';
-      enlaceCabecera.href = 'https://app.ejemplo.com/entrar';
-      enlaceCabecera.textContent = 'Entrar';
-      cabecera?.insertBefore(enlaceCabecera, cabecera.querySelector('.boton'));
-      const enlacePie = document.createElement('a');
-      enlacePie.className = 'pie-entrar';
-      enlacePie.href = 'https://app.ejemplo.com/entrar';
-      enlacePie.textContent = 'Entrar';
-      pie?.insertBefore(enlacePie, pie.firstChild);
-    });
-    await page.locator('.cabecera').screenshot({ path: `capturas/cabecera-con-entrar-${vista.nombre}.png` });
-    await page.locator('.pie').screenshot({ path: `capturas/pie-con-entrar-${vista.nombre}.png` });
   }
 });

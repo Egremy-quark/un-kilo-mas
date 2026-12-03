@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { avisoPrivacidadListo, sitio } from '../config/sitio';
-import { datoListo } from '../lib/pendiente';
+import { avisoPrivacidadListo, seccionesAvisoVisibles, sitio } from '../config/sitio';
 
 const listo = avisoPrivacidadListo();
-const secciones = sitio.privacidad.secciones.filter((seccion) => datoListo(seccion.texto));
+const secciones = seccionesAvisoVisibles();
 ---
 
 <Base

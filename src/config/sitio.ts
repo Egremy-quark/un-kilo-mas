@@ -22,10 +22,15 @@ export interface Testimonio {
 
 export interface Sitio {
   nombre: string;
+  /** Dominio canónico, con «www.» (unkilomas.com redirige a www). Como texto se muestra con `dominioVisible()`. */
   dominio: string;
   /** Subdominio de la plataforma. Mientras sea [POR DEFINIR], no hay «Entrar» ni envío. */
   urlPlataforma: string;
   instagramMarca: string;
+  /** Canal propio de «Aprende con Papoi y Youssef». Usuario sin @. Mientras sea [POR DEFINIR], no hay enlace. */
+  canalVideos: {
+    tiktok: string;
+  };
   yohan: {
     /** Usuario de TikTok, sin @. Se muestra antes que Instagram. Si vale [POR DEFINIR], no se muestra. */
     tiktok: string;
@@ -94,9 +99,12 @@ export interface Sitio {
 /** Único lugar para el nombre de trabajo y para todo lo que aún no está decidido. */
 export const sitio: Sitio = {
   nombre: 'Un Kilo Más',
-  dominio: '[POR DEFINIR]',
-  urlPlataforma: '[POR DEFINIR]',
+  dominio: 'www.unkilomas.com',
+  urlPlataforma: 'https://app.unkilomas.com',
   instagramMarca: '[POR DEFINIR]',
+  canalVideos: {
+    tiktok: '[POR DEFINIR]',
+  },
   yohan: {
     tiktok: 'yohantrainer',
     instagram: 'yohantrainer',
@@ -230,14 +238,48 @@ export const sitio: Sitio = {
       comidaMexicana: '[CONTENIDO POR YOHAN]',
     },
   },
+  /**
+   * Aviso de privacidad. El domicilio del responsable sigue en [POR DEFINIR] a propósito:
+   * mientras esté así, «Responsable» no se muestra y el formulario no envía.
+   */
   privacidad: {
     secciones: [
-      { id: 'responsable', titulo: 'Responsable', texto: '[POR DEFINIR]' },
-      { id: 'datos', titulo: 'Datos que se recogen', texto: '[POR DEFINIR]' },
-      { id: 'finalidades', titulo: 'Para qué se usan', texto: '[POR DEFINIR]' },
-      { id: 'transferencias', titulo: 'Con quién se comparten', texto: '[POR DEFINIR]' },
-      { id: 'arco', titulo: 'Derechos ARCO', texto: '[POR DEFINIR]' },
-      { id: 'cambios', titulo: 'Cambios a este aviso', texto: '[POR DEFINIR]' },
+      {
+        id: 'responsable',
+        titulo: 'Responsable',
+        texto:
+          'Alfredo Egremy Elias es el responsable de tus datos personales en Un Kilo Más (unkilomas.com y app.unkilomas.com). Domicilio: [POR DEFINIR]. Para cualquier tema de privacidad escribe a hola@unkilomas.com.',
+      },
+      {
+        id: 'datos',
+        titulo: 'Datos que se recogen',
+        texto:
+          'Cuando te registras a la prueba gratis te pedimos tu correo electrónico y, si quieres, tu WhatsApp. También guardamos tus respuestas del cuestionario (qué buscas, cuánto llevas entrenando y dónde vas a empezar) y desde qué enlace llegaste, por ejemplo el perfil de TikTok de Yohan. No pedimos datos sensibles. Las calculadoras funcionan en tu navegador: lo que escribes en ellas no se guarda. Un Kilo Más es para mayores de 18 años.',
+      },
+      {
+        id: 'finalidades',
+        titulo: 'Para qué se usan',
+        texto:
+          'Necesarias, sin ellas no podemos darte el servicio: crear tu cuenta de prueba, mandarte el enlace para entrar a la app y recomendarte por dónde empezar según tus respuestas. Adicionales, a las que puedes negarte: escribirte por correo o WhatsApp sobre el coaching y novedades de Un Kilo Más, y saber desde qué redes llega la gente para mejorar el contenido. Si no quieres las adicionales, escríbenos a hola@unkilomas.com; eso no afecta tu cuenta.',
+      },
+      {
+        id: 'transferencias',
+        titulo: 'Con quién se comparten',
+        texto:
+          'No vendemos ni cedemos tus datos. Los ve solo el equipo de Un Kilo Más (Alfredo y Yohan). Para que el sitio y la app funcionen usamos proveedores que los guardan o procesan por nuestra cuenta: Supabase (base de datos y cuentas), Resend (envío de correos) y Vercel (alojamiento). Algunos de sus servidores están fuera de México.',
+      },
+      {
+        id: 'arco',
+        titulo: 'Derechos ARCO',
+        texto:
+          'Puedes pedir acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso, y también revocar tu consentimiento. Escribe a hola@unkilomas.com con tu nombre, el correo con el que te registraste y lo que necesitas. Te respondemos en un máximo de 20 días hábiles. Si crees que no atendimos bien tu solicitud, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.',
+      },
+      {
+        id: 'cambios',
+        titulo: 'Cambios a este aviso',
+        texto:
+          'Si cambiamos este aviso, publicaremos la versión nueva en unkilomas.com/privacidad con su fecha. Última actualización: 4 de diciembre de 2026.',
+      },
     ],
   },
   captcha: {
@@ -245,8 +287,22 @@ export const sitio: Sitio = {
   },
 };
 
-export function avisoPrivacidadListo(): boolean {
-  return !sitio.privacidad.secciones.some((seccion) => seccion.texto.includes('[POR DEFINIR]'));
+/** El dominio como se le muestra al visitante: sin «www.». */
+export function dominioVisible(dominio: string = sitio.dominio): string {
+  return dominio.replace(/^https?:\/\//, '').replace(/^www\./, '');
+}
+
+const seccionPendiente = (seccion: SeccionPrivacidad) => seccion.texto.includes('[POR DEFINIR]');
+
+/** Las secciones del aviso que se publican: las que ya no traen nada pendiente. */
+export function seccionesAvisoVisibles(
+  secciones: SeccionPrivacidad[] = sitio.privacidad.secciones,
+): SeccionPrivacidad[] {
+  return secciones.filter((seccion) => seccion.texto.trim() && !seccionPendiente(seccion));
+}
+
+export function avisoPrivacidadListo(secciones: SeccionPrivacidad[] = sitio.privacidad.secciones): boolean {
+  return !secciones.some(seccionPendiente);
 }
 
 export function urlPlataformaLista(): boolean {

@@ -15,7 +15,8 @@ const { titulo, descripcion } = Astro.props;
 const tituloCompleto = `${titulo} | ${sitio.nombre}`;
 const dominioListo = !esPendiente(sitio.dominio) && sitio.dominio.includes('.');
 const origenDominio = dominioListo ? `https://${sitio.dominio.replace(/^https?:\/\//, '')}` : '';
-const origen = Astro.site ?? (origenDominio ? new URL(origenDominio) : Astro.url);
+// La canónica sale del dominio de sitio.ts (con www); `site` de astro.config solo es respaldo.
+const origen = origenDominio ? new URL(origenDominio) : (Astro.site ?? Astro.url);
 const canonica = new URL(Astro.url.pathname, origen).href;
 const imagen = new URL('/og.png', origen).href;
 ---

@@ -969,7 +969,8 @@ select {
     min-height: 0;
   }
 
-  .pie-entrar {
+  /* Con .pie-nav delante para ganarle a «.pie-nav a»: en escritorio «Entrar» ya va en la cabecera. */
+  .pie-nav .pie-entrar {
     display: none;
   }
 }

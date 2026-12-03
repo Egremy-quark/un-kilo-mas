@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://un-kilo-mas.vercel.app',
+  // El mismo dominio que `sitio.dominio` (src/config/sitio.ts).
+  site: 'https://www.unkilomas.com',
   output: 'static',
   compressHTML: true,
   build: {

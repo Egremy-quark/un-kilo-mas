@@ -8,7 +8,7 @@ Sitio público de la marca de fitness de Alfredo (tecnología, vídeos) y Yohan 
 Marketing, calculadoras y el formulario que crea la **cuenta de prueba gratis** en la plataforma.
 La app con login es otro repo: `~/Desktop/unKiloMasAPP` (Next.js). Comparten el mismo Supabase y **ese repo es el dueño del esquema**: no crear tablas ni migraciones desde aquí.
 
-- Producción: https://un-kilo-mas.vercel.app (proyecto Vercel `un-kilo-mas`, scope `egremyquarks-projects`)
+- Producción: https://un-kilo-mas.vercel.app (proyecto Vercel `un-kilo-mas`, scope `egremyquarks-projects`). El dominio definitivo es `www.unkilomas.com` (unkilomas.com redirige a www) y la app irá en `https://app.unkilomas.com`.
 - GitHub: `Egremy-quark/un-kilo-mas`. **GitHub no publica solo**; se publica con `npx vercel --prod --yes --scope egremyquarks-projects`.
 - Supabase: proyecto `irclzeegviwleaxpjeay`. **Es la base de PRUEBAS** aunque en Supabase se llame «Egremy-quark's Project» (se decidió no renombrarlo). Todavía no existe la base de producción.
 
@@ -25,7 +25,9 @@ npm run capturas   # build + playwright
 
 ## Dónde está cada cosa
 
-- `src/config/sitio.ts`: **todo lo configurable y lo pendiente** (dominio, URL de la plataforma, Instagram, coaching, testimonios, calculadoras, aviso de privacidad, captcha). Lo que vale `[POR DEFINIR]` no se muestra.
+- `src/config/sitio.ts`: **todo lo configurable y lo pendiente** (dominio, URL de la plataforma, Instagram, canal de vídeos, coaching, testimonios, calculadoras, aviso de privacidad, captcha). Lo que vale `[POR DEFINIR]` no se muestra.
+  - `canalVideos.tiktok`: usuario (sin @) del canal propio de «Aprende con Papoi y Youssef». El canal todavía no existe; al ponerlo, `Videos.astro` muestra «Síguelos en TikTok @usuario» antes del Instagram de la marca.
+  - `dominio` va con `www.`; como texto al visitante se usa `dominioVisible()` («unkilomas.com»). `astro.config.mjs` (`site`) debe llevar el mismo dominio.
 - `src/datos/programa.ts`: Rutina 01 «Base articular» (casa, sin equipo) y Rutina 02 (gimnasio). Programa de principiantes de Yohan.
 - `src/pages/`: `index.astro` (portada, calculadoras 1RM / proteína / calorías), `coaching.astro`, `privacidad.astro`.
 - `src/components/`: secciones de la portada (Hero, TresPasos, Testimonios, RamaRutina con AppMuestra, Comparativa, Planes, CoachingBloque, QuienEsYohan, Preguntas, FormularioRutina…).
@@ -33,7 +35,7 @@ npm run capturas   # build + playwright
 - `src/lib/calculos.ts`: fórmulas de las calculadoras (con pruebas).
 - `boceto/`: diseño aprobado. `capturas/`: las de la raíz ya están en git (salida de Playwright, 14 y 15 nov). `antes/`, `despues/` y las copias del boceto se quedan en la máquina: la carpeta está en `.gitignore` para no subir más. `antes/` y `despues/` no se regeneran con `npm run capturas`.
 
-## Estado (2 dic 2026)
+## Estado (3 dic 2026)
 
 Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publicar**:
 
@@ -62,15 +64,20 @@ Revisión de diseño hecha (rama `diseno-landing`), **sin publicar**:
 - El resaltado lima de los títulos se pinta detrás del texto (`isolation` + `z-index: -1`) para no tapar el renglón de arriba. Los ajustes están al final de `secciones.css`, bajo «Revisión de diseño».
 - `/coaching`: botón «Empieza gratis» y «Ver precio» arriba, párrafos de la historia separados y fotos «Al inicio / Hoy» cuadradas.
 - Tarea D2: en `/coaching` a menos de 960 px van primero el título, la bajada y los botones, y después la tarjeta de Yohan (`.coaching-cabeza` invierte el orden solo en celular; escritorio queda igual). El paso 1 de «Un camino, tres pasos» dice «Desde cero, sin equipo y a tu ritmo. Aquí nadie da por hecho que ya sabes.» para no repetir a «La Rutina gratis». La comparativa usa una sola lista de 5 filas (`filas` en `Comparativa.astro`) en celular y escritorio, con «Técnica» incluida.
-- Pendiente: «Aprende con Papoi y Youssef» sigue sin enlace (falta saber dónde se publican esos vídeos).
+- Pendiente: «Aprende con Papoi y Youssef» sigue sin enlace hasta que exista el canal propio (`sitio.canalVideos.tiktok`).
 - Capturas de antes y después en `capturas/diseno-antes/` y `capturas/diseno-despues/` (locales, fuera de git).
 
-El formulario **todavía no envía**: con el registro apagado, los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Solo envía cuando se cumplen las tres:
-1. `correo.activo = true` (hoy `false`),
-2. el aviso de privacidad no tiene `[POR DEFINIR]` (hoy está todo pendiente),
-3. `urlPlataforma` es una URL `https://` (hoy `[POR DEFINIR]`; la app vive en https://un-kilo-mas-app.vercel.app).
+Tarea L3 hecha (todo listo para abrir el registro salvo dos cosas), **sin publicar**:
 
-También pendientes: dominio, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados.
+- **Dominio y plataforma puestos:** `dominio = 'www.unkilomas.com'` y `urlPlataforma = 'https://app.unkilomas.com'`. La canónica y Open Graph salen en `https://www.unkilomas.com` (`Base.astro` usa el dominio de `sitio.ts`; `relleno.test.ts` lo revisa). Con la URL lista ya se ve «Entrar» → `https://app.unkilomas.com/entrar`: en la cabecera desde 960 px y en el pie en celular. El enlace mágico regresa a `/bienvenida`. Las dos rutas existen en el repo de la app.
+- **Aviso de privacidad redactado** en `sitio.privacidad.secciones` (textos de Alfredo, última actualización 4 dic 2026). Se publican cinco secciones; «Responsable» no se ve porque su domicilio sigue en `[POR DEFINIR]` a propósito, y arriba va la nota «Estamos terminando este aviso». `cuenta.test.ts` demuestra que al poner el domicilio la sección aparece y `avisoPrivacidadListo()` da `true`.
+- Si se cambia algo del registro (datos que guarda el formulario, proveedores, medición), revisar que el aviso siga diciendo la verdad.
+
+El formulario **todavía no envía**: los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Lo único que falta para que envíe:
+a. el **domicilio del responsable** en la sección «Responsable» del aviso (hoy `[POR DEFINIR]`),
+b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos por Resend.
+
+También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado. Los testimonios publicados están marcados como autorizados. Los dominios `www.unkilomas.com` y `app.unkilomas.com` aún hay que apuntarlos en Vercel.
 
 `supabase/migrations/20261114180000_app_trackeo.sql` es el trackeo viejo, ya reemplazado por el esquema de la plataforma. No aplicarlo.
 

@@ -1,10 +1,11 @@
 ---
 import { sitio } from '../config/sitio';
 import { datoListo } from '../lib/pendiente';
-import { urlInstagram } from '../lib/marca';
+import { urlInstagram, urlTikTok } from '../lib/marca';
 import Papoi from './figuras/Papoi.astro';
 import Youssef from './figuras/Youssef.astro';
 
+const tiktokCanal = datoListo(sitio.canalVideos.tiktok)?.replace(/^@/, '');
 const instagramMarca = datoListo(sitio.instagramMarca)?.replace(/^@/, '');
 ---
 
@@ -17,6 +18,13 @@ const instagramMarca = datoListo(sitio.instagramMarca)?.replace(/^@/, '');
     <div class="videos-texto">
       <h2 id="videos-titulo">Aprende con <em>Papoi y Youssef</em></h2>
       <p>Cada semana Papoi la riega y Youssef se lo deja simple. Un concepto por vídeo.</p>
+      {
+        tiktokCanal && (
+          <a class="videos-enlace" href={urlTikTok(tiktokCanal)} rel="noopener noreferrer">
+            Síguelos en TikTok @{tiktokCanal}
+          </a>
+        )
+      }
       {
         instagramMarca && (
           <a class="videos-enlace" href={urlInstagram(instagramMarca)} rel="noopener noreferrer">

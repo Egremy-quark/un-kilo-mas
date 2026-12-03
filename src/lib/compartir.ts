@@ -1,4 +1,4 @@
-import { sitio } from '../config/sitio';
+import { dominioVisible, sitio } from '../config/sitio';
 import { partesNombre, TRAZO_MAS, TRAZO_UNO } from './marca';
 
 export interface DatosTarjeta {
@@ -119,7 +119,7 @@ function dibujar(ctx: CanvasRenderingContext2D, datos: DatosTarjeta): void {
   ctx.fillStyle = '#1C1E1A';
   ctx.font = '700 40px "Source Sans 3"';
   ctx.textBaseline = 'middle';
-  const llamado = partir(ctx, `Calcula el tuyo en ${sitio.dominio}`, 900);
+  const llamado = partir(ctx, `Calcula el tuyo en ${dominioVisible()}`, 900);
   const altoLinea = 48;
   const bloqueCentro = 1115;
   const origenY = bloqueCentro - ((llamado.length - 1) * altoLinea) / 2;

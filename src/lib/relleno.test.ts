@@ -121,6 +121,42 @@ describe('HTML del build', () => {
     expect(html).toContain('Empieza con la prueba gratis');
   });
 
+  it('la canónica y Open Graph apuntan a https://www.unkilomas.com', () => {
+    for (const [archivo, ruta] of [
+      ['index.html', '/'],
+      ['coaching/index.html', '/coaching/'],
+      ['privacidad/index.html', '/privacidad/'],
+    ] as const) {
+      const html = readFileSync(join(salida, archivo), 'utf8');
+      const url = `https://www.unkilomas.com${ruta}`;
+      expect(html).toContain(`<link rel="canonical" href="${url}">`);
+      expect(html).toContain(`<meta property="og:url" content="${url}">`);
+      expect(html).toContain('<meta property="og:image" content="https://www.unkilomas.com/og.png">');
+      expect(html).not.toContain('vercel.app');
+    }
+  });
+
+  it('«Entrar» lleva a la plataforma y el aviso publica lo redactado, sin «Responsable» mientras falte el domicilio', () => {
+    const portada = readFileSync(join(salida, 'index.html'), 'utf8');
+    expect(portada).toContain('href="https://app.unkilomas.com/entrar"');
+    const aviso = readFileSync(join(salida, 'privacidad', 'index.html'), 'utf8');
+    for (const id of ['datos', 'finalidades', 'transferencias', 'arco', 'cambios']) {
+      expect(aviso).toContain(`<h2 id="${id}">`);
+    }
+    expect(aviso).not.toContain('<h2 id="responsable">');
+    expect(aviso).toContain('Estamos terminando este aviso');
+  });
+
+  it('sin canal de vídeos, «Aprende con Papoi y Youssef» no enlaza a TikTok', async () => {
+    const { sitio } = await import('../config/sitio');
+    const portada = readFileSync(join(salida, 'index.html'), 'utf8');
+    if (datoListo(sitio.canalVideos.tiktok)) {
+      expect(portada).toContain(`Síguelos en TikTok @${sitio.canalVideos.tiktok}`);
+    } else {
+      expect(portada).not.toContain('Síguelos en TikTok');
+    }
+  });
+
   it('no contiene textos de relleno', () => {
     const hallazgos = paginas.flatMap((pagina) => {
       const html = readFileSync(pagina, 'utf8');
