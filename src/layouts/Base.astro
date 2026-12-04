@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/secciones.css';
 import { sitio } from '../config/sitio';
 import { esPendiente } from '../lib/pendiente';
+import { exigirSupabasePublico } from '../lib/entorno';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 
@@ -11,6 +12,7 @@ interface Props {
   descripcion: string;
 }
 
+exigirSupabasePublico(sitio.correo.activo, import.meta.env);
 const { titulo, descripcion } = Astro.props;
 const tituloCompleto = `${titulo} | ${sitio.nombre}`;
 const dominioListo = !esPendiente(sitio.dominio) && sitio.dominio.includes('.');
