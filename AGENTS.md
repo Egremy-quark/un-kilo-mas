@@ -16,7 +16,9 @@ After every change, deploy to production. GitHub does not auto-deploy:
 npx vercel --prod --yes --scope egremyquarks-projects
 ```
 
-Live site: https://un-kilo-mas.vercel.app
+Live site: https://www.unkilomas.com
+
+Do not publish without Alfredo's OK, even though the rule above says to deploy after every change.
 
 ## Documentation
 
