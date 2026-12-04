@@ -491,6 +491,7 @@
   .app-pantallas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
     gap: var(--e7);
     margin: 0;
     padding: 0;
