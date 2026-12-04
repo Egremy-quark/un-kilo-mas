@@ -39,6 +39,8 @@ npm run capturas   # build + playwright
 
 ## Estado (4 dic 2026)
 
+**Página 404 y sitemap (4 dic 2026), sin publicar:** `src/pages/404.astro` (Papoi «se equivocó de pasillo», botón al inicio y enlaces a la prueba gratis y al coaching) y `src/pages/sitemap.xml.ts` (lista fija de `/`, `/coaching` y `/privacidad`: si se añade una página, va ahí). `public/robots.txt` apunta al sitemap.
+
 **Publicado el 4 dic 2026** en https://www.unkilomas.com desde `main` (commit `06f4543`, mismo contenido que la rama `movimiento`): movimiento suave, personajes nuevos de Papoi y Youssef, capturas de la app nueva con forma de celular y la foto HD de Yohan en el hero (ya aprobada por Yohan). Registro abierto, Turnstile apagado.
 
 **Regla: siempre se publica desde `main`.** Primero fusionar la rama en `main`, correr `npm test` y `npm run build`, y después `npx vercel --prod`. Nunca publicar desde una rama.

@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import papoiSvg from '../assets/personajes/papoi-solo.svg?raw';
+
+// Papoi en línea, sin el manifiesto C2PA (igual que en Videos.astro).
+const papoi = papoiSvg
+  .replace(/<metadata[\s\S]*?<\/metadata>/, '')
+  .replace(/\s+xmlns:c2pa="[^"]*"/, '')
+  .replace('<svg ', '<svg class="no-existe-papoi" aria-hidden="true" focusable="false" ');
+---
+
+<Base
+  titulo="Esta página no existe"
+  descripcion="La página que buscas no existe o cambió de lugar. Vuelve al inicio de Un Kilo Más."
+>
+  <section class="columna pagina no-existe" aria-labelledby="no-existe-titulo">
+    <div class="no-existe-texto">
+      <p class="no-existe-codigo">Error 404</p>
+      <h1 id="no-existe-titulo">Aquí no hay nada que cargar</h1>
+      <p class="bajada">
+        Papoi se equivocó de pasillo. La página que buscas no existe o cambió de lugar.
+      </p>
+      <div class="no-existe-acciones">
+        <a class="boton boton-ancho" href="/">Volver al inicio</a>
+        <a class="no-existe-enlace" href="/#empieza">Empieza gratis</a>
+        <a class="no-existe-enlace" href="/coaching">Coaching con Yohan</a>
+      </div>
+    </div>
+    <div class="no-existe-figura" aria-hidden="true" set:html={papoi} />
+  </section>
+</Base>
+
+<style>
+  .no-existe {
+    display: grid;
+    gap: var(--e6);
+    align-items: center;
+    min-height: 60vh;
+  }
+
+  .no-existe-codigo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f7a0f;
+  }
+
+  .no-existe-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e4) var(--e6);
+    margin-top: var(--e6);
+  }
+
+  .no-existe-enlace {
+    font-weight: 700;
+    color: #1c1e1a;
+    text-decoration: underline;
+    text-decoration-color: #7cb518;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  .no-existe-figura {
+    justify-self: center;
+    width: min(260px, 60vw);
+  }
+
+  .no-existe-figura :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 960px) {
+    .no-existe {
+      grid-template-columns: 1.4fr 1fr;
+    }
+
+    .no-existe-figura {
+      width: 320px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .no-existe-figura :global(svg) {
+      animation: papoi-duda 3.2s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+
+    @keyframes papoi-duda {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-4deg); }
+      60% { transform: rotate(3deg); }
+    }
+  }
+</style>
