@@ -81,6 +81,8 @@ El formulario **ya envía** (desde L5). Si el domicilio vuelve a `[POR DEFINIR]`
 
 También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 
+- **Foto del hero:** usa `src/assets/yohan-hero-hd.png` (mejorada con IA el 4 dic 2026, recortada arriba de las rodillas porque la IA deformó letras en rodilleras y cinturón). **Pendiente de que Yohan la apruebe antes de publicarla en producción.** `yohan-gym.jpg` sigue en el repo sin uso.
+
 ## Rediseño (publicado el 3 dic 2026)
 
 - Publicado en https://www.unkilomas.com desde `main`, commit `a146c60`, con el OK de Alfredo. El registro sigue cerrado.

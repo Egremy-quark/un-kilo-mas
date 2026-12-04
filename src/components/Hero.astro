@@ -4,7 +4,7 @@ import { sitio } from '../config/sitio';
 import { TOTAL_PASOS } from '../lib/cuestionario';
 import { urlInstagram, urlTikTok } from '../lib/marca';
 import { datoListo } from '../lib/pendiente';
-import yohanGym from '../assets/yohan-gym.jpg';
+import yohanHero from '../assets/yohan-hero-hd.png';
 
 const instagram = urlInstagram(sitio.yohan.instagram);
 const tiktok = datoListo(sitio.yohan.tiktok)?.replace(/^@/, '');
@@ -27,12 +27,14 @@ const mismoUsuario = tiktok === sitio.yohan.instagram.replace(/^@/, '');
     </div>
     <aside class="hero-sello" aria-label="Credenciales de Yohan">
       <Image
-        src={yohanGym}
+        src={yohanHero}
         alt="Yohan, entrenador"
-        width={262}
-        height={490}
+        width={720}
+        height={940}
+        fit="cover"
+        position="top"
         format="webp"
-        quality={90}
+        quality={80}
         loading="eager"
         fetchpriority="high"
       />
