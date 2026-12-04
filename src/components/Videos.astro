@@ -2,19 +2,20 @@
 import { sitio } from '../config/sitio';
 import { datoListo } from '../lib/pendiente';
 import { urlInstagram, urlTikTok } from '../lib/marca';
-import Papoi from './figuras/Papoi.astro';
-import Youssef from './figuras/Youssef.astro';
+import juntosSvg from '../assets/personajes/papoi-y-youssef-juntos.svg?raw';
 
 const tiktokCanal = datoListo(sitio.canalVideos.tiktok)?.replace(/^@/, '');
+// En línea para que el CSS alcance los ojos de Youssef; sin el manifiesto C2PA, que solo pesa.
+const juntos = juntosSvg
+  .replace(/<metadata[\s\S]*?<\/metadata>/, '')
+  .replace(/\s+xmlns:c2pa="[^"]*"/, '')
+  .replace('<svg ', '<svg class="videos-personajes" aria-hidden="true" focusable="false" ');
 const instagramMarca = datoListo(sitio.instagramMarca)?.replace(/^@/, '');
 ---
 
 <section class="banda banda-blanco" id="videos" aria-labelledby="videos-titulo">
   <div class="columna videos-interior">
-    <div class="videos-figuras" aria-hidden="true">
-      <Papoi variante="video" />
-      <Youssef variante="video" />
-    </div>
+    <div class="videos-figuras" aria-hidden="true" set:html={juntos} />
     <div class="videos-texto">
       <h2 id="videos-titulo">Aprende con Papoi y Youssef</h2>
       <p>Cada semana Papoi la riega y Youssef se lo deja simple. Un concepto por vídeo.</p>

@@ -10,6 +10,7 @@ import {
   type Unidad,
 } from '../lib/calculos';
 import { compartirResultado, type DatosTarjeta } from '../lib/compartir';
+import { contarHasta } from './movimiento';
 import { LINEAS_CALORIAS, lineas1rm, lineasProteina } from '../datos/fuentes';
 import { formatearNumero, leerDecimal, leerEntero } from '../lib/formato';
 import { medir } from '../lib/medicion';
@@ -101,7 +102,7 @@ function pintar(id: IdCalculadora): void {
   acciones.hidden = false;
   tomar('resultado-etiqueta').textContent = guardado.titulo;
   const cifra = tomar<HTMLSpanElement>('resultado-cifra');
-  cifra.textContent = guardado.cifra;
+  contarHasta(cifra, guardado.cifra, formatearNumero);
   cifra.dataset.valor = guardado.valor;
   tomar('resultado-unidad').textContent = guardado.unidad;
   tomar('resultado-explicacion').textContent = guardado.explicacion;

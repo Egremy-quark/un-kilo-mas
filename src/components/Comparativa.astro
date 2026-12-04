@@ -1,6 +1,6 @@
 ---
-import Papoi from './figuras/Papoi.astro';
-import Youssef from './figuras/Youssef.astro';
+import papoiColapso from '../assets/personajes/comparativa-por-tu-cuenta-papoi.svg?url';
+import juntosCelebrando from '../assets/personajes/comparativa-con-un-plan-juntos.svg?url';
 
 const filas = [
   { etiqueta: 'Qué hacer', cuenta: 'Lo que salga en el Para ti', plan: 'Un bloque claro, de casa al gym' },
@@ -18,11 +18,11 @@ const filas = [
     <div class="comparativa-movil">
       <div class="comparativa-figuras">
         <div class="comparativa-figura">
-          <Papoi />
+          <img class="comparativa-personaje comparativa-papoi" src={papoiColapso} alt="" aria-hidden="true" />
           <p>Por tu cuenta</p>
         </div>
         <div class="comparativa-figura">
-          <Youssef />
+          <img class="comparativa-personaje" src={juntosCelebrando} alt="" aria-hidden="true" />
           <p>Con Un Kilo Más</p>
         </div>
       </div>
@@ -32,7 +32,7 @@ const filas = [
             <p class="comparativa-etiqueta">{fila.etiqueta}</p>
             <div class="comparativa-par">
               <p class="comparativa-celda">{fila.cuenta}</p>
-              <p class="comparativa-celda comparativa-celda-lima">{fila.plan}</p>
+              <p class="comparativa-celda comparativa-celda-plan">{fila.plan}</p>
             </div>
           </div>
         ))
@@ -44,8 +44,14 @@ const filas = [
         <thead>
           <tr>
             <th></th>
-            <th>Por tu cuenta</th>
-            <th>Con Un Kilo Más</th>
+            <th>
+              <img class="comparativa-personaje comparativa-papoi" src={papoiColapso} alt="" aria-hidden="true" />
+              Por tu cuenta
+            </th>
+            <th>
+              <img class="comparativa-personaje" src={juntosCelebrando} alt="" aria-hidden="true" />
+              Con Un Kilo Más
+            </th>
           </tr>
         </thead>
         <tbody>

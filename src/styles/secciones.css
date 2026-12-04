@@ -60,6 +60,7 @@
 }
 
 .hero-sello {
+  overflow: clip; /* el acercamiento de entrada de la foto no se sale del marco */
   display: grid;
   grid-template-columns: 136px minmax(0, 1fr);
   margin-top: var(--e5);
@@ -581,7 +582,6 @@
   line-height: 1.2;
   text-align: left;
   touch-action: manipulation;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
 }
 
 .paso-opcion:active {
@@ -763,9 +763,16 @@
   line-height: 1.4;
 }
 
-.comparativa-celda-lima {
-  background: var(--lima);
+.comparativa-celda-plan {
+  border-left: 3px solid var(--tinta);
   font-weight: 600;
+}
+
+.comparativa-personaje {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 120px;
 }
 
 @media (min-width: 960px) {
@@ -807,7 +814,16 @@
   .comparativa-tabla th:last-child,
   .comparativa-tabla td:last-child {
     width: 40%;
-    background: var(--lima);
+    border-left: 3px solid var(--tinta);
+  }
+
+  .comparativa-tabla thead th {
+    vertical-align: bottom;
+  }
+
+  .comparativa-tabla .comparativa-personaje {
+    height: 160px;
+    margin-bottom: var(--e4);
   }
 
   .comparativa-tabla td:last-child {
@@ -1022,8 +1038,11 @@
   gap: var(--e6);
 }
 
-.videos-figuras .figura-persona {
-  width: 110px;
+.videos-personajes {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
 }
 
 .videos-enlace {
@@ -1039,8 +1058,8 @@
     align-items: center;
   }
 
-  .videos-figuras .figura-persona {
-    width: 160px;
+  .videos-personajes {
+    max-width: 480px;
   }
 
   .videos-texto p {
@@ -1144,8 +1163,3 @@
   color: var(--lima-tinta);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .paso-opcion {
-    transition: none;
-  }
-}

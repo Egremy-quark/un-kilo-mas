@@ -89,6 +89,14 @@ También pendientes: canal de vídeos, Instagram de la marca, certificado de Yoh
 - Se quitó el CSS de componentes que ninguna página usa (Router, Quiénes somos, Guía, Fuentes); sus `.astro` siguen ahí sin estilos.
 - `calculadoras.ts` llamaba a `pintarSiguiente1rm`, que no existía, al fallar un cálculo. Se quitó la llamada.
 
+## Movimiento (rama `movimiento`, solo vista previa)
+
+- `src/scripts/movimiento.ts` + bloque «Movimiento» de `global.css`. Un script en línea de `Base.astro` pone `.js` en `<html>`; sin JS todo se ve.
+- Hero: una entrada de 700 ms (foto 1.04 → 1 y texto sube 8 px). Al hacer scroll solo aparecen los títulos de `SECCIONES_CON_TITULO`; Yohan, testimonios, planes, formulario, aviso médico y `/coaching` quedan quietos.
+- Personajes nuevos en `src/assets/personajes/` (SVG de la marca, sin tocar). Comparativa: Papoi en colapso tiembla dos veces al entrar; el lado «Con Un Kilo Más» va en hueso con línea negra (ya no lima). Videos: `papoi-y-youssef-juntos` en línea; Youssef (`#youssef-ojos`) parpadea cada 4 s solo con la sección en pantalla. `figuras/Papoi.astro` y `Youssef.astro` siguen ahí sin usarse.
+- Resultado de calculadoras: cuenta en 400 ms (`contarHasta`). Botones: cambio de color sin transición.
+- Con `prefers-reduced-motion: reduce` no hay ninguna animación ni transición.
+
 ## Captcha (Turnstile)
 
 Tarea L4 hecha, **apagado y sin publicar**. Con `captchaListo()` en `false` (hoy) no hay script ni widget y el formulario se comporta igual que antes; `relleno.test.ts` lo revisa en el HTML.
