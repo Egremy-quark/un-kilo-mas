@@ -420,6 +420,11 @@
   scrollbar-width: none;
 }
 
+/* El carrusel recorta lo que sale: este hueco deja ver la sombra. */
+.app-pantalla {
+  padding-bottom: var(--e6);
+}
+
 .app-pantallas::-webkit-scrollbar {
   display: none;
 }
@@ -437,8 +442,12 @@
   font-weight: 700;
 }
 
+/* Pantalla de celular: la única excepción a las esquinas rectas del sitio. */
 .app-marco {
-  border: 2px solid var(--tinta);
+  overflow: hidden;
+  border: 1px solid var(--hueso-2);
+  border-radius: 28px;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--tinta) 16%, transparent);
 }
 
 .app-marco img {
@@ -448,7 +457,6 @@
 }
 
 .app-muestra-desliza {
-  margin-top: var(--e3);
   color: var(--gris);
   font-size: 16px;
 }
@@ -482,7 +490,7 @@
 
   .app-pantallas {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 300px));
     gap: var(--e7);
     margin: 0;
     padding: 0;
