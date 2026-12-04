@@ -39,6 +39,10 @@ npm run capturas   # build + playwright
 
 ## Estado (4 dic 2026)
 
+**Publicado el 4 dic 2026** en https://www.unkilomas.com desde `main` (commit `06f4543`, mismo contenido que la rama `movimiento`): movimiento suave, personajes nuevos de Papoi y Youssef, capturas de la app nueva con forma de celular y la foto HD de Yohan en el hero (ya aprobada por Yohan). Registro abierto, Turnstile apagado.
+
+**Regla: siempre se publica desde `main`.** Primero fusionar la rama en `main`, correr `npm test` y `npm run build`, y después `npx vercel --prod`. Nunca publicar desde una rama.
+
 **Registro abierto el 4 dic 2026** (tarea L5): domicilio del responsable puesto en el aviso (Privada de la Tercera Norte 2040, col. Santos, Tuxtla Gutiérrez, Chiapas, C.P. 29040), `correo.activo = true`, aviso completo con «Responsable» visible. El formulario ya envía: `signInWithOtp` con regreso a `app.unkilomas.com/bienvenida` y lead con respuestas y UTM. **Turnstile sigue apagado** (`captcha.activo = false`): activarlo rompería el login de la app, así que se hace junto con la app (ver «Captcha (Turnstile)»). La prueba con registro real la hace Alfredo con su correo; las pruebas automáticas no envían nada. Antes, el 3 dic 2026, se publicó desde `main` (commit `cad3b93`) con el registro cerrado. Los «sin publicar» de abajo son de cuando se hizo cada tarea.
 
 Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publicar**:
@@ -81,7 +85,7 @@ El formulario **ya envía** (desde L5). Si el domicilio vuelve a `[POR DEFINIR]`
 
 También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 
-- **Foto del hero:** usa `src/assets/yohan-hero-hd.png` (mejorada con IA el 4 dic 2026, recortada arriba de las rodillas porque la IA deformó letras en rodilleras y cinturón). **Pendiente de que Yohan la apruebe antes de publicarla en producción.** `yohan-gym.jpg` sigue en el repo sin uso.
+- **Foto del hero:** usa `src/assets/yohan-hero-hd.png` (mejorada con IA el 4 dic 2026, recortada arriba de las rodillas porque la IA deformó letras en rodilleras y cinturón). Ya aprobada por Yohan y publicada. `yohan-gym.jpg` sigue en el repo sin uso.
 
 ## Rediseño (publicado el 3 dic 2026)
 
@@ -91,7 +95,7 @@ También pendientes: canal de vídeos, Instagram de la marca, certificado de Yoh
 - Se quitó el CSS de componentes que ninguna página usa (Router, Quiénes somos, Guía, Fuentes); sus `.astro` siguen ahí sin estilos.
 - `calculadoras.ts` llamaba a `pintarSiguiente1rm`, que no existía, al fallar un cálculo. Se quitó la llamada.
 
-## Movimiento (rama `movimiento`, solo vista previa)
+## Movimiento (publicado el 4 dic 2026; la rama `movimiento` ya está en `main`)
 
 - `src/scripts/movimiento.ts` + bloque «Movimiento» de `global.css`. Un script en línea de `Base.astro` pone `.js` en `<html>`; sin JS todo se ve.
 - Hero: una entrada de 700 ms (foto 1.04 → 1 y texto sube 8 px). Al hacer scroll solo aparecen los títulos de `SECCIONES_CON_TITULO`; Yohan, testimonios, planes, formulario, aviso médico y `/coaching` quedan quietos.
