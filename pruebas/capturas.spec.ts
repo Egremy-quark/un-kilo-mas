@@ -183,7 +183,6 @@ async function sinDesbordeCabecera(page: import('@playwright/test').Page): Promi
 }
 
 const FINAL = 'Revisa tu correo: te mandamos el enlace para entrar.';
-const PRONTO = 'El registro abre muy pronto.';
 
 test('formulario y cabecera a 390 y 1440', async ({ page }) => {
   for (const vista of [
@@ -274,14 +273,10 @@ test('formulario y cabecera a 390 y 1440', async ({ page }) => {
     await expect(estado).toHaveText('Para enviarlo, acepta el aviso de privacidad.');
     await form.getByRole('checkbox').check();
 
-    // El registro sigue apagado (CLAUDE.md, «Estado»): no se envía nada a Supabase.
-    const peticiones: string[] = [];
-    page.on('request', (r) => {
-      if (r.url().includes('supabase')) peticiones.push(r.url());
-    });
-    await form.getByRole('button', { name: 'Empieza gratis' }).click();
-    await expect(estado).toHaveText(PRONTO);
-    expect(peticiones).toEqual([]);
+    // Registro abierto: el botón está activo. No se envía (sería un registro real); se bloquea Supabase por si acaso.
+    await page.route('**/*supabase*/**', (r) => r.abort());
+    await expect(form).toHaveAttribute('data-activo', 'true');
+    await expect(form.getByRole('button', { name: 'Empieza gratis' })).toBeEnabled();
 
     // Mensaje final, como se verá con el registro encendido.
     await page.evaluate((texto) => {

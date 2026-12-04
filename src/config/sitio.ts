@@ -126,7 +126,7 @@ export const sitio: Sitio = {
    * el formulario se ve pero no envía. En México no se recogen correos sin aviso.
    */
   correo: {
-    activo: false,
+    activo: true,
   },
   nutricion: {
     activo: false,
@@ -241,8 +241,8 @@ export const sitio: Sitio = {
     },
   },
   /**
-   * Aviso de privacidad. El domicilio del responsable sigue en [POR DEFINIR] a propósito:
-   * mientras esté así, «Responsable» no se muestra y el formulario no envía.
+   * Aviso de privacidad. Si el domicilio vuelve a [POR DEFINIR],
+   * «Responsable» se oculta y el formulario deja de enviar.
    */
   privacidad: {
     secciones: [
@@ -250,7 +250,7 @@ export const sitio: Sitio = {
         id: 'responsable',
         titulo: 'Responsable',
         texto:
-          'Alfredo Egremy Elias es el responsable de tus datos personales en Un Kilo Más (unkilomas.com y app.unkilomas.com). Domicilio: [POR DEFINIR]. Para cualquier tema de privacidad escribe a hola@unkilomas.com.',
+          'Alfredo Egremy Elias es el responsable de tus datos personales en Un Kilo Más (unkilomas.com y app.unkilomas.com). Domicilio: Privada de la Tercera Norte 2040, colonia Santos, Tuxtla Gutiérrez, Chiapas, C.P. 29040. Para cualquier tema de privacidad escribe a hola@unkilomas.com.',
       },
       {
         id: 'datos',

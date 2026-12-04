@@ -202,12 +202,12 @@ describe('cuestionario antes de crear la cuenta', () => {
 });
 
 describe('interruptores', () => {
-  it('la plataforma ya tiene URL, pero el formulario no envía con correo.activo apagado', () => {
+  it('la plataforma tiene URL, el correo está activo y el captcha sigue apagado', () => {
     expect(sitio.urlPlataforma).toBe('https://app.unkilomas.com');
     expect(urlPlataformaLista()).toBe(true);
-    expect(sitio.correo.activo).toBe(false);
+    expect(sitio.correo.activo).toBe(true);
     expect(sitio.captcha.activo).toBe(false);
-    expect(capturaCorreoVisible()).toBe(false);
+    expect(capturaCorreoVisible()).toBe(true);
   });
 
   it('el dominio canónico lleva www y al visitante se le muestra sin www', () => {
@@ -220,36 +220,23 @@ describe('aviso de privacidad', () => {
   const secciones = sitio.privacidad.secciones;
   const ids = ['responsable', 'datos', 'finalidades', 'transferencias', 'arco', 'cambios'];
 
-  it('hoy solo falta el domicilio: «Responsable» no se muestra y el aviso no está listo', () => {
+  it('con el domicilio puesto, «Responsable» se muestra y el aviso está listo', () => {
     expect(secciones.map((seccion) => seccion.id)).toEqual(ids);
-    const pendientes = secciones.filter((seccion) => seccion.texto.includes('[POR DEFINIR]'));
-    expect(pendientes.map((seccion) => seccion.id)).toEqual(['responsable']);
-    expect(pendientes[0]?.texto).toContain('Domicilio: [POR DEFINIR].');
-    expect(seccionesAvisoVisibles().map((seccion) => seccion.id)).toEqual(ids.slice(1));
-    expect(avisoPrivacidadListo()).toBe(false);
+    expect(secciones.some((seccion) => seccion.texto.includes('[POR DEFINIR]'))).toBe(false);
+    expect(secciones[0]?.texto).toContain('Domicilio: Privada de la Tercera Norte 2040, colonia Santos, Tuxtla Gutiérrez, Chiapas, C.P. 29040.');
+    expect(seccionesAvisoVisibles().map((seccion) => seccion.id)).toEqual(ids);
+    expect(avisoPrivacidadListo()).toBe(true);
   });
 
-  it('al poner el domicilio, «Responsable» aparece y el aviso queda listo', () => {
-    const conDomicilio = secciones.map((seccion) => ({
-      ...seccion,
-      texto: seccion.texto.replace('[POR DEFINIR]', 'Calle Ejemplo 1, Ciudad de México'),
-    }));
-    expect(seccionesAvisoVisibles(conDomicilio).map((seccion) => seccion.id)).toEqual(ids);
-    expect(avisoPrivacidadListo(conDomicilio)).toBe(true);
-  });
-
-  it('con el domicilio puesto, lo único que falta para enviar es correo.activo', () => {
+  it('si el domicilio vuelve a quedar pendiente, el aviso no está listo y el formulario no envía', () => {
     const original = secciones[0]!.texto;
     try {
-      secciones[0]!.texto = original.replace('[POR DEFINIR]', 'Calle Ejemplo 1, Ciudad de México');
-      expect(avisoPrivacidadListo()).toBe(true);
+      secciones[0]!.texto = original.replace(/Domicilio: [^.]*\.[^.]*\./, 'Domicilio: [POR DEFINIR].');
+      expect(avisoPrivacidadListo()).toBe(false);
       expect(capturaCorreoVisible()).toBe(false);
-      sitio.correo.activo = true;
-      expect(capturaCorreoVisible()).toBe(true);
     } finally {
       secciones[0]!.texto = original;
-      sitio.correo.activo = false;
     }
-    expect(capturaCorreoVisible()).toBe(false);
+    expect(capturaCorreoVisible()).toBe(true);
   });
 });

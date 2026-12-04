@@ -136,15 +136,15 @@ describe('HTML del build', () => {
     }
   });
 
-  it('«Entrar» lleva a la plataforma y el aviso publica lo redactado, sin «Responsable» mientras falte el domicilio', () => {
+  it('«Entrar» lleva a la plataforma y el aviso publica lo redactado, con «Responsable» y su domicilio', () => {
     const portada = readFileSync(join(salida, 'index.html'), 'utf8');
     expect(portada).toContain('href="https://app.unkilomas.com/entrar"');
     const aviso = readFileSync(join(salida, 'privacidad', 'index.html'), 'utf8');
-    for (const id of ['datos', 'finalidades', 'transferencias', 'arco', 'cambios']) {
+    for (const id of ['responsable', 'datos', 'finalidades', 'transferencias', 'arco', 'cambios']) {
       expect(aviso).toContain(`<h2 id="${id}">`);
     }
-    expect(aviso).not.toContain('<h2 id="responsable">');
-    expect(aviso).toContain('Estamos terminando este aviso');
+    expect(aviso).toContain('Privada de la Tercera Norte 2040');
+    expect(aviso).not.toContain('Estamos terminando este aviso');
   });
 
   it('sin canal de vídeos, «Aprende con Papoi y Youssef» no enlaza a TikTok', async () => {

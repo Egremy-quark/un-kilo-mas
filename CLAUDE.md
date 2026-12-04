@@ -37,9 +37,9 @@ npm run capturas   # build + playwright
 - `.vercelignore`: hace que Vercel no lea `.gitignore`; lo que no deba subirse va también ahí.
 - `boceto/`: diseño aprobado. `capturas/`: las de la raíz ya están en git (salida de Playwright, 14 y 15 nov). `antes/`, `despues/` y las copias del boceto se quedan en la máquina: la carpeta está en `.gitignore` para no subir más. `antes/` y `despues/` no se regeneran con `npm run capturas`.
 
-## Estado (3 dic 2026)
+## Estado (4 dic 2026)
 
-**Publicado en https://www.unkilomas.com el 3 dic 2026** (tarea P1, desde `main`, commit `cad3b93`: L1, L2, revisión de diseño, L3 y L4), **con el registro cerrado**: el cuestionario llega al final y dice «El registro abre muy pronto.» sin enviar nada. Sigue cerrado por dos cosas: el domicilio del responsable en el aviso de privacidad y `correo.activo` (ver «Tarea L3»). Revisado en vivo a 390 y 1280 px: portada, `/coaching`, `/privacidad`, «Empieza gratis», cuestionario, «Entrar» → `app.unkilomas.com/entrar` y `unkilomas.com/?utm_source=tiktok`. Los «sin publicar» de abajo son de cuando se hizo cada tarea; lo que venga después de este commit vuelve a necesitar el OK de Alfredo para publicarse.
+**Registro abierto el 4 dic 2026** (tarea L5): domicilio del responsable puesto en el aviso (Privada de la Tercera Norte 2040, col. Santos, Tuxtla Gutiérrez, Chiapas, C.P. 29040), `correo.activo = true`, aviso completo con «Responsable» visible. El formulario ya envía: `signInWithOtp` con regreso a `app.unkilomas.com/bienvenida` y lead con respuestas y UTM. **Turnstile sigue apagado** (`captcha.activo = false`): activarlo rompería el login de la app, así que se hace junto con la app (ver «Captcha (Turnstile)»). La prueba con registro real la hace Alfredo con su correo; las pruebas automáticas no envían nada. Antes, el 3 dic 2026, se publicó desde `main` (commit `cad3b93`) con el registro cerrado. Los «sin publicar» de abajo son de cuando se hizo cada tarea.
 
 Tarea L1 hecha (landing lista para el tráfico del TikTok de Yohan), **sin publicar**:
 
@@ -77,9 +77,7 @@ Tarea L3 hecha (todo listo para abrir el registro salvo dos cosas), **sin public
 - **Aviso de privacidad redactado** en `sitio.privacidad.secciones` (textos de Alfredo, última actualización 4 dic 2026). Se publican cinco secciones; «Responsable» no se ve porque su domicilio sigue en `[POR DEFINIR]` a propósito, y arriba va la nota «Estamos terminando este aviso». `cuenta.test.ts` demuestra que al poner el domicilio la sección aparece y `avisoPrivacidadListo()` da `true`.
 - Si se cambia algo del registro (datos que guarda el formulario, proveedores, medición), revisar que el aviso siga diciendo la verdad.
 
-El formulario **todavía no envía**: los pasos funcionan y al final dice «El registro abre muy pronto.» sin mandar nada. Lo único que falta para que envíe:
-a. el **domicilio del responsable** en la sección «Responsable» del aviso (hoy `[POR DEFINIR]`),
-b. `correo.activo = true` (hoy `false`), cuando Supabase ya mande los correos por Resend.
+El formulario **ya envía** (desde L5). Si el domicilio vuelve a `[POR DEFINIR]` o `correo.activo` a `false`, se cierra solo y dice «El registro abre muy pronto.».
 
 También pendientes: canal de vídeos, Instagram de la marca, certificado de Yohan, cupo y WhatsApp del coaching, textos de «Qué incluye» del coaching. Turnstile preparado y apagado (ver «Captcha (Turnstile)»). Los testimonios publicados están marcados como autorizados.
 

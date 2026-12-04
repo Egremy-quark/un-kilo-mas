@@ -127,7 +127,7 @@ describe('calorías', () => {
   });
 
   it('deja preparado el ajuste por objetivo, sin números publicados', () => {
-    expect(sitio.correo.activo).toBe(false);
+    expect(sitio.correo.activo).toBe(true);
     expect(sitio.nutricion.activo).toBe(false);
     expect(sitio.mostrarHojaDeRuta).toBe(false);
     expect(sitio.calculadoras.mostrarTablaCargas).toBe(true);
